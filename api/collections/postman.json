@@ -1,0 +1,4391 @@
+{
+  "info": {
+    "name": "Open Health Sync API",
+    "description": "Generated from api/openapi.yaml (version 1.0.0) by internal/sdkgen. Set baseUrl and apiKey (a tenant API key, ohs_sk_...) on the collection; userToken (ohs_ut_...) is used by the upload requests. See docs/api-collections.md.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{apiKey}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080",
+      "description": "The instance, without a trailing slash."
+    },
+    {
+      "key": "apiKey",
+      "value": "",
+      "description": "Tenant API key, ohs_sk_..."
+    },
+    {
+      "key": "userToken",
+      "value": "",
+      "description": "User token with the upload scope, ohs_ut_..., for the ingest requests."
+    },
+    {
+      "key": "dataset",
+      "value": "samples",
+      "description": "The list to export. Another name is a 404."
+    },
+    {
+      "key": "deliveryId",
+      "value": "1",
+      "description": "The delivery id."
+    },
+    {
+      "key": "deviceId",
+      "value": "dev-4cd59d3e7b09cd28",
+      "description": "The Device id, as an Observation's `device.reference` gives it."
+    },
+    {
+      "key": "ecgId",
+      "value": "1",
+      "description": "The ecg id."
+    },
+    {
+      "key": "jobId",
+      "value": "",
+      "description": "The `job_id` returned by `DELETE /v1/users/{id}`, `DELETE /v1/users/{id}/data/{provider}`\nor `DELETE /v1/users/{id}/connections/{provider}?delete_data=true`."
+    },
+    {
+      "key": "keyId",
+      "value": "",
+      "description": "The key id."
+    },
+    {
+      "key": "observationId",
+      "value": "qs-1234",
+      "description": "The Observation id, as the Bundle gives it: `qs-`, `bp-` (the systolic sample's\nid), `sleep-`, `workout-`, `daily-`, `ecg-`, `nutrition-` or `lab-`, then the stored\nrow id."
+    },
+    {
+      "key": "patientId",
+      "value": "",
+      "description": "The Patient id, which is the user id; any other value is a 404."
+    },
+    {
+      "key": "provenanceId",
+      "value": "prov-qs-1234",
+      "description": "`prov-` and the id of the Observation it is about."
+    },
+    {
+      "key": "provider",
+      "value": "withings",
+      "description": "Connector slug, see GET /v1/providers."
+    },
+    {
+      "key": "reportId",
+      "value": "",
+      "description": "The source's report id."
+    },
+    {
+      "key": "runId",
+      "value": "1",
+      "description": "The run id."
+    },
+    {
+      "key": "sessionId",
+      "value": "1",
+      "description": "The session id."
+    },
+    {
+      "key": "shareId",
+      "value": "",
+      "description": "The `id` of a share link of this user."
+    },
+    {
+      "key": "tagId",
+      "value": "",
+      "description": "The `id` of a time tag of this user."
+    },
+    {
+      "key": "tenantId",
+      "value": "",
+      "description": "The `id` of a tenant; any other value is a 404."
+    },
+    {
+      "key": "tokenId",
+      "value": "",
+      "description": "The `id` the mint response gave: the first 16 hex characters of the token's SHA-256\nhash, which is also how the audit log names the token (`actor.id`)."
+    },
+    {
+      "key": "userId",
+      "value": "",
+      "description": "The user id."
+    },
+    {
+      "key": "webhookId",
+      "value": "",
+      "description": "The webhook id."
+    },
+    {
+      "key": "workoutId",
+      "value": "1",
+      "description": "The workout id."
+    }
+  ],
+  "item": [
+    {
+      "name": "providers",
+      "item": [
+        {
+          "name": "Connectors enabled on this instance",
+          "request": {
+            "method": "GET",
+            "description": "Connectors enabled on this instance.\n\n`GET /v1/providers`\n\nThe connectors enabled on this instance, less those an instance admin turned off for the\ncaller's tenant.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/providers",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "providers"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "users",
+      "item": [
+        {
+          "name": "Create an end user",
+          "request": {
+            "method": "POST",
+            "description": "Create an end user.\n\n`POST /v1/users`",
+            "header": [
+              {
+                "key": "Idempotency-Key",
+                "value": "createUser-0001",
+                "description": "Optional. A retry with the same key and the same request gets the first response back.",
+                "disabled": true
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/v1/users",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "users"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"external_ref\": \"example\",\n  \"timezone\": \"example\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "List the tenant's end users, oldest first",
+          "request": {
+            "method": "GET",
+            "description": "List the tenant's end users, oldest first.\n\n`GET /v1/users`",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/users",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "users"
+              ],
+              "query": [
+                {
+                  "key": "external_ref",
+                  "value": "",
+                  "description": "Only the user with exactly this `external_ref` (at most one row).",
+                  "disabled": true
+                },
+                {
+                  "key": "cursor",
+                  "value": "",
+                  "description": "The next_cursor of the previous page.",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "100",
+                  "disabled": true
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get one end user",
+          "request": {
+            "method": "GET",
+            "description": "Get one end user.\n\n`GET /v1/users/{id}`",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/users/:id",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "users",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "{{userId}}"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Set or clear an end user's time zone",
+          "request": {
+            "method": "PATCH",
+            "description": "Set or clear an end user's time zone.\n\n`PATCH /v1/users/{id}`\n\n`timezone` is the zone of the local day of a sample that carries no zone of its own\n(a cloud source that reports instants only): the ETL takes the sample's zone, then the\nuser's, then UTC. Setting it here makes it the developer's explicit choice\n(`timezone_source` `explicit`), which a device upload never replaces; `null` clears\nit, and the zone may then be learnt again from the user's device uploads.\n\nThe zone applies to what is written from then on. A stored sample keeps the day it\nwas attributed to, and the daily summaries already derived are not recomputed.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/v1/users/:id",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "users",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "{{userId}}"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"timezone\": \"example\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Hard-delete an end user",
+          "request": {
+            "method": "DELETE",
+            "description": "Hard-delete an end user.\n\n`DELETE /v1/users/{id}`\n\nThe user's status becomes `deleting` at once: reads of their data return 404 and\nthe user's tokens stop working, so uploads get 401 (410 only for an upload whose\ntoken was accepted just before). A background job then revokes provider connections (best effort),\ndeletes the user's raw files and every row of the user, then the user.\n`GET /v1/deletions/{job_id}` tells when it is done.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/users/:id",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "users",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "{{userId}}"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Status of a deletion",
+          "request": {
+            "method": "GET",
+            "description": "Status of a deletion.\n\n`GET /v1/deletions/{job_id}`\n\nPoll until `status` is `done`: the user's raw files and rows are gone (with `provider`\nset, only those of that provider). The job is kept after the user is deleted. Another\ntenant's job is a 404.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/deletions/:job_id",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "deletions",
+                ":job_id"
+              ],
+              "variable": [
+                {
+                  "key": "job_id",
+                  "value": "{{jobId}}",
+                  "description": "The `job_id` returned by `DELETE /v1/users/{id}`, `DELETE /v1/users/{id}/data/{provider}`\nor `DELETE /v1/users/{id}/connections/{provider}?delete_data=true`."
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Erase a user's data from one provider",
+          "request": {
+            "method": "DELETE",
+            "description": "Erase a user's data from one provider.\n\n`DELETE /v1/users/{id}/data/{provider}`\n\nErases everything the user holds from one provider without touching any connection:\nthe route for device providers (`apple_health`, `health_connect`), which have no\nconnection, and for a provider already disconnected. A background job deletes every\nrecord, raw file and sync record of this user and provider; the user and their other\nproviders stay. The answer is 202 with the `job_id` to poll at\n`GET /v1/deletions/{job_id}`; asking again while it runs returns the same job. Until\nit is done, uploads of that provider for the user are refused (409). A provider the\nuser is still connected to is a 409: use\n`DELETE /v1/users/{id}/connections/{provider}?delete_data=true`. A provider unknown to\nthis build is a 404.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/users/:id/data/:provider",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "users",
+                ":id",
+                "data",
+                ":provider"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "{{userId}}"
+                },
+                {
+                  "key": "provider",
+                  "value": "{{provider}}",
+                  "description": "Connector slug, see GET /v1/providers."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "tokens",
+      "item": [
+        {
+          "name": "Mint a user token",
+          "request": {
+            "method": "POST",
+            "description": "Mint a user token.\n\n`POST /v1/users/{id}/tokens`\n\nReturns an opaque `ohs_ut_` token for one active user, shown only in this response\n(`Cache-Control: no-store`). Lifetime: one hour by default, at most 24 hours; a token\nwhose only scope is `read` may live up to 30 days (2592000 s), for a person's own AI\nagent configuration (MCP). `Idempotency-Key` is ignored here. The token stops working\nwhen it expires, when it is revoked (`id` names it), when its user is deleted, or when\nthe API key that minted it is revoked or expires. The key must hold the key scope each\ntoken scope stands for (`data:write` for `upload`, `connections:write` for `connect`,\n`data:read` for `read`), else 403; each call made with the token is then checked against\nthe scopes of that key.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/v1/users/:id/tokens",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "users",
+                ":id",
+                "tokens"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "{{userId}}"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"scopes\": [\n    \"upload\"\n  ],\n  \"ttl_seconds\": 0\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Revoke every token of a user",
+          "request": {
+            "method": "DELETE",
+            "description": "Revoke every token of a user.\n\n`DELETE /v1/users/{id}/tokens`\n\nEvery token of the user that is still valid is refused from now on. Recorded in the audit\nlog as `token.revoke`.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/users/:id/tokens",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "users",
+                ":id",
+                "tokens"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "{{userId}}"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Revoke one token of a user",
+          "request": {
+            "method": "DELETE",
+            "description": "Revoke one token of a user.\n\n`DELETE /v1/users/{id}/tokens/{token_id}`\n\nThe token is refused from now on. Revoking a revoked or expired token changes nothing. An\nid of no token of this user is a 404. Recorded in the audit log as `token.revoke`, with\n`token_id` in `detail`.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/users/:id/tokens/:token_id",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "users",
+                ":id",
+                "tokens",
+                ":token_id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "{{userId}}"
+                },
+                {
+                  "key": "token_id",
+                  "value": "{{tokenId}}",
+                  "description": "The `id` the mint response gave: the first 16 hex characters of the token's SHA-256\nhash, which is also how the audit log names the token (`actor.id`)."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "webhooks",
+      "item": [
+        {
+          "name": "Register a webhook endpoint",
+          "request": {
+            "method": "POST",
+            "description": "Register a webhook endpoint.\n\n`POST /v1/webhooks`\n\nThe endpoint receives a signed POST for each event of `event_types` (empty or absent:\nevery type). The response carries the signing `secret` (`whsec_...`), shown only here\n(`Cache-Control: no-store`). The URL must be https and must not point at a private,\nloopback or link-local address, unless the instance sets `OHS_WEBHOOK_ALLOW_PRIVATE=true`.\nAt most 20 endpoints per tenant. `Idempotency-Key` is ignored here. See docs/webhooks.md.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/v1/webhooks",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "webhooks"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"description\": \"example\",\n  \"event_types\": [\n    \"data.written\"\n  ],\n  \"url\": \"https://app.example.com/hooks/health\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "The tenant's webhook endpoints",
+          "request": {
+            "method": "GET",
+            "description": "The tenant's webhook endpoints.\n\n`GET /v1/webhooks`\n\nOldest first, on one page (`next_cursor` is always null).",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/webhooks",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "webhooks"
+              ]
+            }
+          }
+        },
+        {
+          "name": "One webhook endpoint",
+          "request": {
+            "method": "GET",
+            "description": "One webhook endpoint.\n\n`GET /v1/webhooks/{webhook_id}`",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/webhooks/:webhook_id",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "webhooks",
+                ":webhook_id"
+              ],
+              "variable": [
+                {
+                  "key": "webhook_id",
+                  "value": "{{webhookId}}"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Change a webhook endpoint",
+          "request": {
+            "method": "PATCH",
+            "description": "Change a webhook endpoint.\n\n`PATCH /v1/webhooks/{webhook_id}`\n\nAbsent fields stay as they are. `enabled: false` disables the endpoint and parks its\npending deliveries; `enabled: true` re-activates it (also after an automatic disable)\nand clears its failure state.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/v1/webhooks/:webhook_id",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "webhooks",
+                ":webhook_id"
+              ],
+              "variable": [
+                {
+                  "key": "webhook_id",
+                  "value": "{{webhookId}}"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"description\": \"example\",\n  \"enabled\": true,\n  \"event_types\": [\n    \"data.written\"\n  ],\n  \"url\": \"https://app.example.com/health/connected\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Delete a webhook endpoint",
+          "request": {
+            "method": "DELETE",
+            "description": "Delete a webhook endpoint.\n\n`DELETE /v1/webhooks/{webhook_id}`\n\nThe endpoint and its deliveries are deleted; nothing more is sent to it.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/webhooks/:webhook_id",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "webhooks",
+                ":webhook_id"
+              ],
+              "variable": [
+                {
+                  "key": "webhook_id",
+                  "value": "{{webhookId}}"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Replace the signing secret",
+          "request": {
+            "method": "POST",
+            "description": "Replace the signing secret.\n\n`POST /v1/webhooks/{webhook_id}/rotate-secret`\n\nThe new secret signs every request from now on, retries of earlier events included.\nShown only in this response. The secret it replaces also signs for the instance's grace\nperiod (24 hours unless `OHS_WEBHOOK_ROTATION_GRACE_HOURS` says otherwise), so a receiver\ncan switch without refusing a request; `previous_secret_expires_at` says until when.\nWith `expire_previous` true the replaced secret stops at once: the rotation after a leak.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/v1/webhooks/:webhook_id/rotate-secret",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "webhooks",
+                ":webhook_id",
+                "rotate-secret"
+              ],
+              "variable": [
+                {
+                  "key": "webhook_id",
+                  "value": "{{webhookId}}"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"expire_previous\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Send a test event",
+          "request": {
+            "method": "POST",
+            "description": "Send a test event.\n\n`POST /v1/webhooks/{webhook_id}/test`\n\nQueues a test event for this endpoint alone, whatever its event types. Without a body (or\nwith `event_type` `webhook.test`) it is the generic `webhook.test` event. With another\n`event_type` it is a realistic sample of that event, about no real user (`user_id` is the\nnil UUID, `external_ref` is `sample-user`). Either payload carries `\"test\": true`.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/v1/webhooks/:webhook_id/test",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "webhooks",
+                ":webhook_id",
+                "test"
+              ],
+              "variable": [
+                {
+                  "key": "webhook_id",
+                  "value": "{{webhookId}}"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"event_type\": \"data.written\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "The endpoint's deliveries",
+          "request": {
+            "method": "GET",
+            "description": "The endpoint's deliveries.\n\n`GET /v1/webhooks/{webhook_id}/deliveries`\n\nNewest first (unlike the data lists). Finished deliveries are kept 30 days.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/webhooks/:webhook_id/deliveries",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "webhooks",
+                ":webhook_id",
+                "deliveries"
+              ],
+              "query": [
+                {
+                  "key": "status",
+                  "value": "pending",
+                  "disabled": true
+                },
+                {
+                  "key": "cursor",
+                  "value": "",
+                  "description": "The next_cursor of the previous page.",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "50",
+                  "disabled": true
+                }
+              ],
+              "variable": [
+                {
+                  "key": "webhook_id",
+                  "value": "{{webhookId}}"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "One delivery with its payload and attempts",
+          "request": {
+            "method": "GET",
+            "description": "One delivery with its payload and attempts.\n\n`GET /v1/webhooks/{webhook_id}/deliveries/{delivery_id}`\n\nThe delivery, the exact JSON body it sends (`payload`) and its attempts, oldest first: status\ncode, error, timing and the first 1 KiB of the receiver's answer. The last 20 attempts\nare kept.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/webhooks/:webhook_id/deliveries/:delivery_id",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "webhooks",
+                ":webhook_id",
+                "deliveries",
+                ":delivery_id"
+              ],
+              "variable": [
+                {
+                  "key": "webhook_id",
+                  "value": "{{webhookId}}"
+                },
+                {
+                  "key": "delivery_id",
+                  "value": "{{deliveryId}}"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Send a finished delivery's event again, as a new delivery",
+          "request": {
+            "method": "POST",
+            "description": "Send a finished delivery's event again, as a new delivery.\n\n`POST /v1/webhooks/{webhook_id}/deliveries/{delivery_id}/replay`\n\nQueues a new delivery of a `done` or `parked` delivery's event: same `event_id` (so the same\n`webhook-id` header, which receivers deduplicate on) and same payload. The new delivery\nhas `replay_of` set and its own attempts; the original keeps its history. One still pending\nor running is a 409. At most 10 replays of an endpoint wait at once; more is a 429.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/webhooks/:webhook_id/deliveries/:delivery_id/replay",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "webhooks",
+                ":webhook_id",
+                "deliveries",
+                ":delivery_id",
+                "replay"
+              ],
+              "variable": [
+                {
+                  "key": "webhook_id",
+                  "value": "{{webhookId}}"
+                },
+                {
+                  "key": "delivery_id",
+                  "value": "{{deliveryId}}"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Send a finished delivery again",
+          "request": {
+            "method": "POST",
+            "description": "Send a finished delivery again.\n\n`POST /v1/webhooks/{webhook_id}/deliveries/{delivery_id}/retry`\n\nA `done` or `parked` delivery is sent again from its first attempt, with its original\n`webhook-id` and payload. One still pending or running is a 409.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/webhooks/:webhook_id/deliveries/:delivery_id/retry",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "webhooks",
+                ":webhook_id",
+                "deliveries",
+                ":delivery_id",
+                "retry"
+              ],
+              "variable": [
+                {
+                  "key": "webhook_id",
+                  "value": "{{webhookId}}"
+                },
+                {
+                  "key": "delivery_id",
+                  "value": "{{deliveryId}}"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "connections",
+      "item": [
+        {
+          "name": "The user's provider connections",
+          "request": {
+            "method": "GET",
+            "description": "The user's provider connections.\n\n`GET /v1/users/{id}/connections`",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/users/:id/connections",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "users",
+                ":id",
+                "connections"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "{{userId}}"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "How up to date each of the user's sources is",
+          "request": {
+            "method": "GET",
+            "description": "How up to date each of the user's sources is.\n\n`GET /v1/users/{id}/freshness`\n\nOne entry per provider connection, then one per device source (Apple Health) that uploaded,\nordered by provider. `synced_through` is the end of the most recent window pulled (the time of\nthe last upload for a device source) and `lag_seconds` is how far behind now it is. Providers\nthat send notifications are pulled within seconds of a change; the regular pull is a backstop,\nevery 6 hours while notifications arrive (`push_healthy`) and every hour otherwise.\n`state` is `fresh`, `stale` (behind by more than two pull intervals, or no upload for 26 hours),\n`failing` (the last 3 pulls failed, see `last_error`), `syncing` (first pull not done),\n`needs_reauth` or `disconnected`.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/users/:id/freshness",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "users",
+                ":id",
+                "freshness"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "{{userId}}"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Start connecting a provider",
+          "request": {
+            "method": "POST",
+            "description": "Start connecting a provider.\n\n`POST /v1/users/{id}/connections/{provider}`\n\nReturns the provider's consent URL. Send the user there; after consent the user\nlands on `redirect_uri?status=connected|error&provider=<slug>`, or on a built-in\nresult page when no `redirect_uri` is given. Each call mints a fresh single-use state;\n`Idempotency-Key` is not honoured here. While the user's data from this provider is\nbeing deleted the answer is 409: connect again once the deletion job is done. 403 when an\ninstance admin turned the provider off for the tenant. For a provider without a consent\npage for other apps (Eight Sleep) the URL is this server's own sign-in page,\n`/oauth/{provider}/signin`, which asks for the account email and password; it ends the\nsame way.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/v1/users/:id/connections/:provider",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "users",
+                ":id",
+                "connections",
+                ":provider"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "{{userId}}"
+                },
+                {
+                  "key": "provider",
+                  "value": "{{provider}}",
+                  "description": "Connector slug, see GET /v1/providers."
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"redirect_uri\": \"https://app.example.com/health/connected\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Disconnect a provider",
+          "request": {
+            "method": "DELETE",
+            "description": "Disconnect a provider.\n\n`DELETE /v1/users/{id}/connections/{provider}`\n\nRevokes the provider grant (best effort) and stops pulling. By default the data\nalready collected is kept (204).\n\nWith `delete_data=true` the user's data from this provider is erased too: the\ndisconnect happens at once, then a background job deletes every record, raw file and\nsync record of this user and provider (the user and their other providers stay). The\nanswer is 202 with the `job_id` to poll at `GET /v1/deletions/{job_id}`; asking again\nwhile it runs returns the same job. Until it is done the provider cannot be connected\nagain and its uploads are refused. The `data.erased` webhook announces the end.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/users/:id/connections/:provider",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "users",
+                ":id",
+                "connections",
+                ":provider"
+              ],
+              "query": [
+                {
+                  "key": "delete_data",
+                  "value": "false",
+                  "description": "true also erases the data the user holds from this provider.",
+                  "disabled": true
+                }
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "{{userId}}"
+                },
+                {
+                  "key": "provider",
+                  "value": "{{provider}}",
+                  "description": "Connector slug, see GET /v1/providers."
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Create a link to the hosted connection page",
+          "request": {
+            "method": "POST",
+            "description": "Create a link to the hosted connection page.\n\n`POST /v1/users/{id}/connect-sessions`\n\nReturns a link to a page served by Open Health Sync where the user picks a provider and goes\nthrough its consent, so your app needs no connection UI of its own. The token in the link is\nthe page's only credential: send the link to this user only. It serves several providers\nuntil `expires_at`. After each consent the user lands on\n`redirect_uri?status=connected|error&provider=<slug>`, or, without `redirect_uri`, on the\nbuilt-in result page, which links back to the connection page. See docs/connect-page.md.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/v1/users/:id/connect-sessions",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "users",
+                ":id",
+                "connect-sessions"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "{{userId}}"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"app_name\": \"example\",\n  \"logo_url\": \"https://app.example.com/health/connected\",\n  \"providers\": [\n    \"example\"\n  ],\n  \"redirect_uri\": \"https://app.example.com/health/connected\",\n  \"ttl_seconds\": 1800\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Sync a connection now",
+          "request": {
+            "method": "POST",
+            "description": "Sync a connection now.\n\n`POST /v1/users/{id}/connections/{provider}/sync`\n\nQueues a pull of the connection ahead of routine work and answers with the sync run; follow it\nat the `Location` header. The window ends now and starts where the connection's data ends\n(minus an hour of overlap), a day back for a connection that never synced, or at `from`\n(at most 30 days back). While a manual run of the connection is still queued or running, the\nanswer is 200 with that run and nothing new is queued. 409 when the connection does not sync\n(`needs_reauth`, `disconnected`: connect the user again), its provider is not enabled here,\nor an instance admin turned the provider off for the tenant.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/v1/users/:id/connections/:provider/sync",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "users",
+                ":id",
+                "connections",
+                ":provider",
+                "sync"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "{{userId}}"
+                },
+                {
+                  "key": "provider",
+                  "value": "{{provider}}",
+                  "description": "Connector slug, see GET /v1/providers."
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"from\": \"2026-01-01T00:00:00Z\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Retry the failed sync runs of a connection",
+          "request": {
+            "method": "POST",
+            "description": "Retry the failed sync runs of a connection.\n\n`POST /v1/users/{id}/connections/{provider}/sync-runs/retry`\n\nQueues again every `failed` run of the user's connection to the provider, with fresh\nattempts, and answers with how many. Runs cancelled because the connection stopped are\nleft alone, and so is a run whose window another queued or running run already covers.\nOf several failed runs for one window only the latest is queued. 0 when nothing failed.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/users/:id/connections/:provider/sync-runs/retry",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "users",
+                ":id",
+                "connections",
+                ":provider",
+                "sync-runs",
+                "retry"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "{{userId}}"
+                },
+                {
+                  "key": "provider",
+                  "value": "{{provider}}",
+                  "description": "Connector slug, see GET /v1/providers."
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "The user's sync history",
+          "request": {
+            "method": "GET",
+            "description": "The user's sync history.\n\n`GET /v1/users/{id}/sync-runs`\n\nEvery pull of the user's connections, newest first: what started it, its window, its status,\nthe raw payloads it stored and the provider's error when it failed. Finished runs are kept\n30 days.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/users/:id/sync-runs",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "users",
+                ":id",
+                "sync-runs"
+              ],
+              "query": [
+                {
+                  "key": "provider",
+                  "value": "",
+                  "description": "Only this provider's runs.",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "50",
+                  "disabled": true
+                },
+                {
+                  "key": "cursor",
+                  "value": "",
+                  "description": "The next_cursor of the previous page.",
+                  "disabled": true
+                }
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "{{userId}}"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "One sync run",
+          "request": {
+            "method": "GET",
+            "description": "One sync run.\n\n`GET /v1/users/{id}/sync-runs/{run_id}`",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/users/:id/sync-runs/:run_id",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "users",
+                ":id",
+                "sync-runs",
+                ":run_id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "{{userId}}"
+                },
+                {
+                  "key": "run_id",
+                  "value": "{{runId}}"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Retry a failed sync run",
+          "request": {
+            "method": "POST",
+            "description": "Retry a failed sync run.\n\n`POST /v1/users/{id}/sync-runs/{run_id}/retry`\n\nQueues a `failed` or `cancelled` run again with fresh attempts and answers with it; follow\nit at the `Location` header. A pull gives up after 5 attempts, or after about three days\nof a provider that is down. 409 when the run is queued, running or succeeded, or when\nanother queued or running run already covers its window. A run whose connection no longer\nsyncs is cancelled again.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/users/:id/sync-runs/:run_id/retry",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "users",
+                ":id",
+                "sync-runs",
+                ":run_id",
+                "retry"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "{{userId}}"
+                },
+                {
+                  "key": "run_id",
+                  "value": "{{runId}}"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "consent",
+      "item": [
+        {
+          "name": "The user's consent per source and data category",
+          "request": {
+            "method": "GET",
+            "description": "The user's consent per source and data category.\n\n`GET /v1/users/{id}/consents`\n\nEvery source the user has recorded consent for, with the state of each data\ncategory, and the list of categories. A source with no consent recorded stores\neverything, unless the instance sets `OHS_CONSENT_REQUIRED=true`, where it stores\nnothing.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/users/:id/consents",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "users",
+                ":id",
+                "consents"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "{{userId}}"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Every consent change of the user, newest first",
+          "request": {
+            "method": "GET",
+            "description": "Every consent change of the user, newest first.\n\n`GET /v1/users/{id}/consents/history`\n\nOne event per category granted or revoked, with the credential that made the change\nand the evidence it gave. Kept while the user exists; erased with the user.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/users/:id/consents/history",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "users",
+                ":id",
+                "consents",
+                "history"
+              ],
+              "query": [
+                {
+                  "key": "cursor",
+                  "value": "",
+                  "description": "The next_cursor of the previous page.",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "100",
+                  "disabled": true
+                }
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "{{userId}}"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Set the categories the user allows from a source",
+          "request": {
+            "method": "PUT",
+            "description": "Set the categories the user allows from a source.\n\n`PUT /v1/users/{id}/consents/{provider}`\n\n`granted` becomes the whole list: every category left out is revoked. From then on\nthe source's records outside `granted` are dropped before they are stored, and the\nrecords already stored in a revoked category are deleted in the background. Each\nchange is kept in the history and announced by the `consent.granted` and\n`consent.revoked` webhooks. Raw payloads are not split by category: they follow\n`OHS_RETENTION_DAYS` and the user's erasure.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/v1/users/:id/consents/:provider",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "users",
+                ":id",
+                "consents",
+                ":provider"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "{{userId}}"
+                },
+                {
+                  "key": "provider",
+                  "value": "{{provider}}",
+                  "description": "Connector slug, see GET /v1/providers."
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"evidence\": \"example\",\n  \"granted\": [\n    \"activity\"\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Revoke every category of a source",
+          "request": {
+            "method": "DELETE",
+            "description": "Revoke every category of a source.\n\n`DELETE /v1/users/{id}/consents/{provider}`\n\nThe same as a PUT with `granted` empty.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/users/:id/consents/:provider",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "users",
+                ":id",
+                "consents",
+                ":provider"
+              ],
+              "query": [
+                {
+                  "key": "evidence",
+                  "value": "",
+                  "description": "What backs the revocation, at most 500 characters.",
+                  "disabled": true
+                }
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "{{userId}}"
+                },
+                {
+                  "key": "provider",
+                  "value": "{{provider}}",
+                  "description": "Connector slug, see GET /v1/providers."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "read",
+      "item": [
+        {
+          "name": "Quantity samples of one type",
+          "request": {
+            "method": "GET",
+            "description": "Quantity samples of one type.\n\n`GET /v1/users/{id}/samples`",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/users/:id/samples?type=heart_rate",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "users",
+                ":id",
+                "samples"
+              ],
+              "query": [
+                {
+                  "key": "type",
+                  "value": "heart_rate",
+                  "description": "Canonical quantity type, for example heart_rate or step_count. A name outside the quantity type catalog is a 400 (unless this user has samples of it)."
+                },
+                {
+                  "key": "start",
+                  "value": "2026-01-01T00:00:00Z",
+                  "description": "Inclusive lower bound, RFC 3339 or YYYY-MM-DD.",
+                  "disabled": true
+                },
+                {
+                  "key": "end",
+                  "value": "2026-01-01T00:00:00Z",
+                  "description": "Exclusive upper bound, RFC 3339 or YYYY-MM-DD. Must not be before start.",
+                  "disabled": true
+                },
+                {
+                  "key": "view",
+                  "value": "merged",
+                  "description": "`merged` (the default): when several sources recorded the same thing (a ring and a\nwatch the same night, a phone and a watch the same steps, one sample directly and\nthrough an aggregator), only the best ranked source's record is listed, so nothing\ncounts twice. The order of sources is the user's (see source-priorities). `all`:\nevery stored record of every source.",
+                  "disabled": true
+                },
+                {
+                  "key": "cursor",
+                  "value": "",
+                  "description": "The next_cursor of the previous page.",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "100",
+                  "disabled": true
+                }
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "{{userId}}"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Statistics of one quantity type per hour or per local day",
+          "request": {
+            "method": "GET",
+            "description": "Statistics of one quantity type per hour or per local day.\n\n`GET /v1/users/{id}/samples/stats`\n\nCount, sum, mean, min and max of the samples whose start falls in each interval. With\n`view=merged` (the default) each interval holds one row, from the best ranked source\nthat recorded something in it (see source-priorities), so nothing counts twice; the\nchoice is made per interval, not per record. With `view=all` there is one series per\nprovider, source and unit: a phone and a watch counting the same steps stay apart.\nNot paged.\n\nServed from a continuous aggregate when the database has one and `tz` has a whole-hour\noffset over the range, else computed from the samples (same answer). Data written for a\npast hour (an imported history, a provider deletion) shows within about 5 minutes.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/users/:id/samples/stats?type=&start=2026-01-01T00:00:00Z&end=2026-01-01T00:00:00Z",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "users",
+                ":id",
+                "samples",
+                "stats"
+              ],
+              "query": [
+                {
+                  "key": "type",
+                  "value": "",
+                  "description": "Canonical quantity type, as for listSamples."
+                },
+                {
+                  "key": "start",
+                  "value": "2026-01-01T00:00:00Z",
+                  "description": "Inclusive lower bound, RFC 3339 or YYYY-MM-DD (midnight in tz). Widened to a whole interval."
+                },
+                {
+                  "key": "end",
+                  "value": "2026-01-01T00:00:00Z",
+                  "description": "Exclusive upper bound, RFC 3339 or YYYY-MM-DD (midnight in tz). Widened to a whole interval; at most 10000 intervals after start."
+                },
+                {
+                  "key": "interval",
+                  "value": "day",
+                  "description": "Width of the intervals.",
+                  "disabled": true
+                },
+                {
+                  "key": "tz",
+                  "value": "Europe/Paris",
+                  "description": "IANA time zone of the intervals; a day runs from local midnight to local midnight.",
+                  "disabled": true
+                },
+                {
+                  "key": "provider",
+                  "value": "",
+                  "description": "Keep one provider.",
+                  "disabled": true
+                },
+                {
+                  "key": "view",
+                  "value": "merged",
+                  "description": "`merged` (the default): when several sources recorded the same thing (a ring and a\nwatch the same night, a phone and a watch the same steps, one sample directly and\nthrough an aggregator), only the best ranked source's record is listed, so nothing\ncounts twice. The order of sources is the user's (see source-priorities). `all`:\nevery stored record of every source.",
+                  "disabled": true
+                }
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "{{userId}}"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Category samples (events)",
+          "request": {
+            "method": "GET",
+            "description": "Category samples (events).\n\n`GET /v1/users/{id}/category-samples`",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/users/:id/category-samples",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "users",
+                ":id",
+                "category-samples"
+              ],
+              "query": [
+                {
+                  "key": "type",
+                  "value": "",
+                  "description": "Canonical category type; all types when absent.",
+                  "disabled": true
+                },
+                {
+                  "key": "start",
+                  "value": "2026-01-01T00:00:00Z",
+                  "description": "Inclusive lower bound, RFC 3339 or YYYY-MM-DD.",
+                  "disabled": true
+                },
+                {
+                  "key": "end",
+                  "value": "2026-01-01T00:00:00Z",
+                  "description": "Exclusive upper bound, RFC 3339 or YYYY-MM-DD. Must not be before start.",
+                  "disabled": true
+                },
+                {
+                  "key": "view",
+                  "value": "merged",
+                  "description": "`merged` (the default): when several sources recorded the same thing (a ring and a\nwatch the same night, a phone and a watch the same steps, one sample directly and\nthrough an aggregator), only the best ranked source's record is listed, so nothing\ncounts twice. The order of sources is the user's (see source-priorities). `all`:\nevery stored record of every source.",
+                  "disabled": true
+                },
+                {
+                  "key": "cursor",
+                  "value": "",
+                  "description": "The next_cursor of the previous page.",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "100",
+                  "disabled": true
+                }
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "{{userId}}"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Sleep sessions",
+          "request": {
+            "method": "GET",
+            "description": "Sleep sessions.\n\n`GET /v1/users/{id}/sleep`",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/users/:id/sleep",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "users",
+                ":id",
+                "sleep"
+              ],
+              "query": [
+                {
+                  "key": "start",
+                  "value": "2026-01-01T00:00:00Z",
+                  "description": "Inclusive lower bound, RFC 3339 or YYYY-MM-DD.",
+                  "disabled": true
+                },
+                {
+                  "key": "end",
+                  "value": "2026-01-01T00:00:00Z",
+                  "description": "Exclusive upper bound, RFC 3339 or YYYY-MM-DD. Must not be before start.",
+                  "disabled": true
+                },
+                {
+                  "key": "view",
+                  "value": "merged",
+                  "description": "`merged` (the default): when several sources recorded the same thing (a ring and a\nwatch the same night, a phone and a watch the same steps, one sample directly and\nthrough an aggregator), only the best ranked source's record is listed, so nothing\ncounts twice. The order of sources is the user's (see source-priorities). `all`:\nevery stored record of every source.",
+                  "disabled": true
+                },
+                {
+                  "key": "cursor",
+                  "value": "",
+                  "description": "The next_cursor of the previous page.",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "100",
+                  "disabled": true
+                }
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "{{userId}}"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Phases of one sleep session",
+          "request": {
+            "method": "GET",
+            "description": "Phases of one sleep session.\n\n`GET /v1/users/{id}/sleep/{session_id}/phases`",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/users/:id/sleep/:session_id/phases",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "users",
+                ":id",
+                "sleep",
+                ":session_id",
+                "phases"
+              ],
+              "query": [
+                {
+                  "key": "start",
+                  "value": "2026-01-01T00:00:00Z",
+                  "description": "Inclusive lower bound, RFC 3339 or YYYY-MM-DD.",
+                  "disabled": true
+                },
+                {
+                  "key": "end",
+                  "value": "2026-01-01T00:00:00Z",
+                  "description": "Exclusive upper bound, RFC 3339 or YYYY-MM-DD. Must not be before start.",
+                  "disabled": true
+                },
+                {
+                  "key": "cursor",
+                  "value": "",
+                  "description": "The next_cursor of the previous page.",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "100",
+                  "disabled": true
+                }
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "{{userId}}"
+                },
+                {
+                  "key": "session_id",
+                  "value": "{{sessionId}}"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Workouts",
+          "request": {
+            "method": "GET",
+            "description": "Workouts.\n\n`GET /v1/users/{id}/workouts`",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/users/:id/workouts",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "users",
+                ":id",
+                "workouts"
+              ],
+              "query": [
+                {
+                  "key": "type",
+                  "value": "running",
+                  "description": "Canonical activity type (running, cycling...); all when absent.",
+                  "disabled": true
+                },
+                {
+                  "key": "start",
+                  "value": "2026-01-01T00:00:00Z",
+                  "description": "Inclusive lower bound, RFC 3339 or YYYY-MM-DD.",
+                  "disabled": true
+                },
+                {
+                  "key": "end",
+                  "value": "2026-01-01T00:00:00Z",
+                  "description": "Exclusive upper bound, RFC 3339 or YYYY-MM-DD. Must not be before start.",
+                  "disabled": true
+                },
+                {
+                  "key": "view",
+                  "value": "merged",
+                  "description": "`merged` (the default): when several sources recorded the same thing (a ring and a\nwatch the same night, a phone and a watch the same steps, one sample directly and\nthrough an aggregator), only the best ranked source's record is listed, so nothing\ncounts twice. The order of sources is the user's (see source-priorities). `all`:\nevery stored record of every source.",
+                  "disabled": true
+                },
+                {
+                  "key": "cursor",
+                  "value": "",
+                  "description": "The next_cursor of the previous page.",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "100",
+                  "disabled": true
+                }
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "{{userId}}"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "GPS route of one workout",
+          "request": {
+            "method": "GET",
+            "description": "GPS route of one workout.\n\n`GET /v1/users/{id}/workouts/{workout_id}/route`",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/users/:id/workouts/:workout_id/route",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "users",
+                ":id",
+                "workouts",
+                ":workout_id",
+                "route"
+              ],
+              "query": [
+                {
+                  "key": "start",
+                  "value": "2026-01-01T00:00:00Z",
+                  "description": "Inclusive lower bound, RFC 3339 or YYYY-MM-DD.",
+                  "disabled": true
+                },
+                {
+                  "key": "end",
+                  "value": "2026-01-01T00:00:00Z",
+                  "description": "Exclusive upper bound, RFC 3339 or YYYY-MM-DD. Must not be before start.",
+                  "disabled": true
+                },
+                {
+                  "key": "cursor",
+                  "value": "",
+                  "description": "The next_cursor of the previous page.",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "100",
+                  "disabled": true
+                }
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "{{userId}}"
+                },
+                {
+                  "key": "workout_id",
+                  "value": "{{workoutId}}"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Nutrition logs",
+          "request": {
+            "method": "GET",
+            "description": "Nutrition logs.\n\n`GET /v1/users/{id}/nutrition`\n\nFood and drink entries from Apple Health and Health Connect. Each nutrient has one\nunit whatever the source: kcal for energy, g for the macronutrients, mg or mcg for\nthe others, mL for water (the table is in docs/api.md).",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/users/:id/nutrition",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "users",
+                ":id",
+                "nutrition"
+              ],
+              "query": [
+                {
+                  "key": "start",
+                  "value": "2026-01-01T00:00:00Z",
+                  "description": "Inclusive lower bound, RFC 3339 or YYYY-MM-DD.",
+                  "disabled": true
+                },
+                {
+                  "key": "end",
+                  "value": "2026-01-01T00:00:00Z",
+                  "description": "Exclusive upper bound, RFC 3339 or YYYY-MM-DD. Must not be before start.",
+                  "disabled": true
+                },
+                {
+                  "key": "cursor",
+                  "value": "",
+                  "description": "The next_cursor of the previous page.",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "100",
+                  "disabled": true
+                }
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "{{userId}}"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Daily summaries",
+          "request": {
+            "method": "GET",
+            "description": "Daily summaries.\n\n`GET /v1/users/{id}/daily`\n\nIn the merged view (the default), one summary per local calendar day: each figure\ncomes from the best ranked source that has it, and `sources` names that source per\nfigure; `id`, the provenance and `metadata` are those of the day's best ranked row.\nWith `view=all`, one row per provider and day. `start` and `end` compare as dates.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/users/:id/daily",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "users",
+                ":id",
+                "daily"
+              ],
+              "query": [
+                {
+                  "key": "start",
+                  "value": "2026-01-01T00:00:00Z",
+                  "description": "Inclusive lower bound, RFC 3339 or YYYY-MM-DD.",
+                  "disabled": true
+                },
+                {
+                  "key": "end",
+                  "value": "2026-01-01T00:00:00Z",
+                  "description": "Exclusive upper bound, RFC 3339 or YYYY-MM-DD. Must not be before start.",
+                  "disabled": true
+                },
+                {
+                  "key": "view",
+                  "value": "merged",
+                  "description": "`merged` (the default): when several sources recorded the same thing (a ring and a\nwatch the same night, a phone and a watch the same steps, one sample directly and\nthrough an aggregator), only the best ranked source's record is listed, so nothing\ncounts twice. The order of sources is the user's (see source-priorities). `all`:\nevery stored record of every source.",
+                  "disabled": true
+                },
+                {
+                  "key": "cursor",
+                  "value": "",
+                  "description": "The next_cursor of the previous page.",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "100",
+                  "disabled": true
+                }
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "{{userId}}"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Beat-to-beat (RR) intervals",
+          "request": {
+            "method": "GET",
+            "description": "Beat-to-beat (RR) intervals.\n\n`GET /v1/users/{id}/rr-intervals`\n\nThe stored RR intervals of the user's heartbeat series, one per beat, by beat time (beats\nthat share a time by an internal key the cursor carries). `start` and `end` bound the beat\ntime. See docs/hrv.md.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/users/:id/rr-intervals",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "users",
+                ":id",
+                "rr-intervals"
+              ],
+              "query": [
+                {
+                  "key": "series_id",
+                  "value": "",
+                  "description": "Keep one heartbeat series.",
+                  "disabled": true
+                },
+                {
+                  "key": "start",
+                  "value": "2026-01-01T00:00:00Z",
+                  "description": "Inclusive lower bound, RFC 3339 or YYYY-MM-DD.",
+                  "disabled": true
+                },
+                {
+                  "key": "end",
+                  "value": "2026-01-01T00:00:00Z",
+                  "description": "Exclusive upper bound, RFC 3339 or YYYY-MM-DD. Must not be before start.",
+                  "disabled": true
+                },
+                {
+                  "key": "cursor",
+                  "value": "",
+                  "description": "The next_cursor of the previous page.",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "100",
+                  "disabled": true
+                }
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "{{userId}}"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Heart rate variability derived from the RR intervals",
+          "request": {
+            "method": "GET",
+            "description": "Heart rate variability derived from the RR intervals.\n\n`GET /v1/users/{id}/hrv`\n\nOne record per heartbeat series: the time domain HRV measures (RMSSD, SDNN, pNN50) and the\nmean RR interval and heart rate, computed from the stored intervals after implausible and\nectopic intervals are set aside. Ordered by the series' first beat, then provider and\nseries id. A series is in `[start, end)` when its first beat is, and is always summarized\nwhole. See docs/hrv.md for the rules.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/users/:id/hrv",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "users",
+                ":id",
+                "hrv"
+              ],
+              "query": [
+                {
+                  "key": "series_id",
+                  "value": "",
+                  "description": "Keep one heartbeat series.",
+                  "disabled": true
+                },
+                {
+                  "key": "start",
+                  "value": "2026-01-01T00:00:00Z",
+                  "description": "Inclusive lower bound, RFC 3339 or YYYY-MM-DD.",
+                  "disabled": true
+                },
+                {
+                  "key": "end",
+                  "value": "2026-01-01T00:00:00Z",
+                  "description": "Exclusive upper bound, RFC 3339 or YYYY-MM-DD. Must not be before start.",
+                  "disabled": true
+                },
+                {
+                  "key": "cursor",
+                  "value": "",
+                  "description": "The next_cursor of the previous page.",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "100",
+                  "disabled": true
+                }
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "{{userId}}"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Menstrual cycles derived from the recorded flow",
+          "request": {
+            "method": "GET",
+            "description": "Menstrual cycles derived from the recorded flow.\n\n`GET /v1/users/{id}/menstrual-cycles`\n\nDerived at read time from the `menstrual_flow` category samples, so it always agrees with\nthem, deletions included. A flow day is a local calendar day (the sample's `timezone`\nmetadata, else UTC) with a flow sample whose label is not `none`; a period is a run of\nflow days with gaps of at most 2 days; a cycle runs from a period's first day to the day\nbefore the next period's first day, and the latest cycle is open (`end_date` and\n`cycle_length_days` null). Intermenstrual bleeding never starts a period. Nothing is\npredicted. `start` and `end` compare as dates and select cycles by `start_date`. A call\nreads at most 50000 flow samples: a page can then hold fewer than `limit` cycles and\nstill carry a `next_cursor`. See docs/menstrual-cycles.md.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/users/:id/menstrual-cycles",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "users",
+                ":id",
+                "menstrual-cycles"
+              ],
+              "query": [
+                {
+                  "key": "start",
+                  "value": "2026-01-01T00:00:00Z",
+                  "description": "Inclusive lower bound, RFC 3339 or YYYY-MM-DD.",
+                  "disabled": true
+                },
+                {
+                  "key": "end",
+                  "value": "2026-01-01T00:00:00Z",
+                  "description": "Exclusive upper bound, RFC 3339 or YYYY-MM-DD. Must not be before start.",
+                  "disabled": true
+                },
+                {
+                  "key": "cursor",
+                  "value": "",
+                  "description": "The next_cursor of the previous page.",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "100",
+                  "disabled": true
+                }
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "{{userId}}"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "ECG recordings, metadata only",
+          "request": {
+            "method": "GET",
+            "description": "ECG recordings, metadata only.\n\n`GET /v1/users/{id}/ecg`\n\nThe user's ECG recordings (Apple Watch, Withings) by start time, then id, without their\nvoltage samples: read one recording for those. `classification` is the label the recording\ndevice gave, in its maker's vocabulary, passed through as recorded: Open Health Sync does\nnot compute or check it. `start` and `end` bound `start_date`. See docs/api.md.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/users/:id/ecg",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "users",
+                ":id",
+                "ecg"
+              ],
+              "query": [
+                {
+                  "key": "start",
+                  "value": "2026-01-01T00:00:00Z",
+                  "description": "Inclusive lower bound, RFC 3339 or YYYY-MM-DD.",
+                  "disabled": true
+                },
+                {
+                  "key": "end",
+                  "value": "2026-01-01T00:00:00Z",
+                  "description": "Exclusive upper bound, RFC 3339 or YYYY-MM-DD. Must not be before start.",
+                  "disabled": true
+                },
+                {
+                  "key": "cursor",
+                  "value": "",
+                  "description": "The next_cursor of the previous page.",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "100",
+                  "disabled": true
+                }
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "{{userId}}"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "One ECG recording with its voltage samples",
+          "request": {
+            "method": "GET",
+            "description": "One ECG recording with its voltage samples.\n\n`GET /v1/users/{id}/ecg/{ecg_id}`\n\nOne recording and its stored voltage samples, in offset order, as two parallel arrays:\n`offsets_s` (seconds from `start_date`) and `voltages_uv` (microvolts), single lead. At\nmost 100000 samples are returned (a recording holds about 15360); `truncated` is true when\nmore are stored. A recording that is not the user's, or a user of another tenant, is a 404.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/users/:id/ecg/:ecg_id",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "users",
+                ":id",
+                "ecg",
+                ":ecg_id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "{{userId}}"
+                },
+                {
+                  "key": "ecg_id",
+                  "value": "{{ecgId}}"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "The order of sources the merged view ranks by",
+          "request": {
+            "method": "GET",
+            "description": "The order of sources the merged view ranks by.\n\n`GET /v1/users/{id}/source-priorities`\n\nThe user's own orders, keyed by metric (a quantity type, `sleep` or `workouts`), by\ngroup (`activity`, `heart`, `recovery`, `body`, `sleep`, `workouts`) or `*` for every\nmetric, and the built-in orders that apply where the user set none. The most specific\norder wins: metric, then group, then the user's `*`, then the built-in group order. A\nsource missing from an order ranks after every listed one. See docs/data-model.md.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/users/:id/source-priorities",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "users",
+                ":id",
+                "source-priorities"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "{{userId}}"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Replace the user's orders of sources",
+          "request": {
+            "method": "PUT",
+            "description": "Replace the user's orders of sources.\n\n`PUT /v1/users/{id}/source-priorities`\n\nReplaces every order of the user; `{\"priorities\": {}}` goes back to the built-in\norders. Source names are lowercased. Stored records are never changed: the orders\nonly decide what the merged view shows.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/v1/users/:id/source-priorities",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "users",
+                ":id",
+                "source-priorities"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "{{userId}}"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"priorities\": {}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "What has landed, per provider and day, and what is still processing",
+          "request": {
+            "method": "GET",
+            "description": "What has landed, per provider and day, and what is still processing.\n\n`GET /v1/users/{id}/coverage`\n\nRecord counts per provider per local day, and `pending_jobs`, the user's work not\nfinished yet: ETL jobs and provider pulls. After an upload or a provider connection,\npoll until `pending_jobs` is 0 to know every part and every queued pull has been\nprocessed; then `rejected_records` above 0 means some lines were not stored.\nNot paged: at most 10000 days are returned, the earliest, and\n`truncated` is true when more matched (narrow `start` and `end`). `start` and `end`\ncompare as dates.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/users/:id/coverage",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "users",
+                ":id",
+                "coverage"
+              ],
+              "query": [
+                {
+                  "key": "provider",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "start",
+                  "value": "2026-01-01T00:00:00Z",
+                  "description": "Inclusive lower bound, RFC 3339 or YYYY-MM-DD.",
+                  "disabled": true
+                },
+                {
+                  "key": "end",
+                  "value": "2026-01-01T00:00:00Z",
+                  "description": "Exclusive upper bound, RFC 3339 or YYYY-MM-DD. Must not be before start.",
+                  "disabled": true
+                },
+                {
+                  "key": "view",
+                  "value": "merged",
+                  "description": "`merged` (the default): when several sources recorded the same thing (a ring and a\nwatch the same night, a phone and a watch the same steps, one sample directly and\nthrough an aggregator), only the best ranked source's record is listed, so nothing\ncounts twice. The order of sources is the user's (see source-priorities). `all`:\nevery stored record of every source.",
+                  "disabled": true
+                }
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "{{userId}}"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "tags",
+      "item": [
+        {
+          "name": "Record a time tag",
+          "request": {
+            "method": "POST",
+            "description": "Record a time tag.\n\n`POST /v1/users/{id}/tags`\n\nA time tag is an interval that gives context to the user's data: an illness, a trip,\njet lag, a vaccination. It is context only: nothing is computed from it. `end_at`\nabsent or null is a tag still ongoing; close it later with PATCH. `start_at` and\n`end_at` take an RFC 3339 time or a `YYYY-MM-DD` date (midnight UTC). `label` and\n`note` are free text and are treated as health data: never logged. See\ndocs/time-tags.md.",
+            "header": [
+              {
+                "key": "Idempotency-Key",
+                "value": "createTimeTag-0001",
+                "description": "Optional. A retry with the same key and the same request gets the first response back.",
+                "disabled": true
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/v1/users/:id/tags",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "users",
+                ":id",
+                "tags"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "{{userId}}"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"end_at\": \"2026-01-01T00:00:00Z\",\n  \"kind\": \"illness\",\n  \"label\": \"example\",\n  \"note\": \"example\",\n  \"source\": \"example\",\n  \"start_at\": \"2026-01-01T00:00:00Z\",\n  \"timezone\": \"example\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "The user's time tags",
+          "request": {
+            "method": "GET",
+            "description": "The user's time tags.\n\n`GET /v1/users/{id}/tags`\n\nBy `start_at`, then id. With `start` and `end`, the tags that overlap the window\n`[start, end)`: a tag `[start_at, end_at)` is listed when `start_at < end` and\n`end_at > start`, and an ongoing tag (`end_at` null) when `start_at < end`. A tag that\nends exactly at `start`, or starts exactly at `end`, does not overlap. `start` equal to\n`end` is an empty window.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/users/:id/tags",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "users",
+                ":id",
+                "tags"
+              ],
+              "query": [
+                {
+                  "key": "kind",
+                  "value": "",
+                  "description": "Only the tags of this kind. Another value is a 400.",
+                  "disabled": true
+                },
+                {
+                  "key": "start",
+                  "value": "2026-01-01T00:00:00Z",
+                  "description": "Inclusive lower bound, RFC 3339 or YYYY-MM-DD.",
+                  "disabled": true
+                },
+                {
+                  "key": "end",
+                  "value": "2026-01-01T00:00:00Z",
+                  "description": "Exclusive upper bound, RFC 3339 or YYYY-MM-DD. Must not be before start.",
+                  "disabled": true
+                },
+                {
+                  "key": "cursor",
+                  "value": "",
+                  "description": "The next_cursor of the previous page.",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "100",
+                  "disabled": true
+                }
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "{{userId}}"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "One time tag",
+          "request": {
+            "method": "GET",
+            "description": "One time tag.\n\n`GET /v1/users/{id}/tags/{tag_id}`",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/users/:id/tags/:tag_id",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "users",
+                ":id",
+                "tags",
+                ":tag_id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "{{userId}}"
+                },
+                {
+                  "key": "tag_id",
+                  "value": "{{tagId}}",
+                  "description": "The `id` of a time tag of this user."
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Change a time tag",
+          "request": {
+            "method": "PATCH",
+            "description": "Change a time tag.\n\n`PATCH /v1/users/{id}/tags/{tag_id}`\n\nAbsent members stay as they are; null clears `label`, `timezone`, `note` or `end_at`\n(null `end_at` reopens the tag). `kind` and `start_at` cannot be null, and `source`\ncannot change. The tag after the change is checked as a whole: `end_at` must stay after\n`start_at`. A body that changes nothing returns the tag as it is.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/v1/users/:id/tags/:tag_id",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "users",
+                ":id",
+                "tags",
+                ":tag_id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "{{userId}}"
+                },
+                {
+                  "key": "tag_id",
+                  "value": "{{tagId}}",
+                  "description": "The `id` of a time tag of this user."
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"end_at\": \"2026-01-01T00:00:00Z\",\n  \"kind\": \"illness\",\n  \"label\": \"example\",\n  \"note\": \"example\",\n  \"start_at\": \"2026-01-01T00:00:00Z\",\n  \"timezone\": \"example\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Delete a time tag",
+          "request": {
+            "method": "DELETE",
+            "description": "Delete a time tag.\n\n`DELETE /v1/users/{id}/tags/{tag_id}`",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/users/:id/tags/:tag_id",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "users",
+                ":id",
+                "tags",
+                ":tag_id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "{{userId}}"
+                },
+                {
+                  "key": "tag_id",
+                  "value": "{{tagId}}",
+                  "description": "The `id` of a time tag of this user."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "self-reports",
+      "item": [
+        {
+          "name": "Record the user's own ratings",
+          "request": {
+            "method": "POST",
+            "description": "Record the user's own ratings.\n\n`POST /v1/users/{id}/self-reports`\n\n1 to 100 self reports: how the person feels, their mood, stress, energy, sleep\nquality, muscle soreness, the effort of a session or pain, each a whole number on the\nkind's scale (docs/self-reports.md). Each report is stored as a quantity sample of type\n`reported_<kind>` from the source `self_report`, read back like any other sample\n(`/samples`, `/samples/stats`, FHIR with category `survey`, exports). Sending a report\nagain with the same `id` replaces its value, also when `start_at` moved. The reports\ngo through the same processing as an upload, so the answer is 202. A tenant key records\nreports for any user of the tenant; a user token with scope `upload` only for its own\nuser, and another user is a 404. Values are health data: never logged, never quoted in\nan error. While the user's self reports are being deleted the answer is 409 and nothing\nis kept.",
+            "header": [
+              {
+                "key": "Idempotency-Key",
+                "value": "createSelfReports-0001",
+                "description": "Optional. A retry with the same key and the same request gets the first response back.",
+                "disabled": true
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/v1/users/:id/self-reports",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "users",
+                ":id",
+                "self-reports"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "{{userId}}"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"reports\": [\n    {\n      \"end_at\": \"2026-01-01T00:00:00Z\",\n      \"id\": \"00000000-0000-0000-0000-000000000000\",\n      \"kind\": \"feeling\",\n      \"start_at\": \"2026-01-01T00:00:00Z\",\n      \"timezone\": \"example\",\n      \"value\": 0\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "labs",
+      "item": [
+        {
+          "name": "Upload lab results",
+          "request": {
+            "method": "POST",
+            "description": "Upload lab results.\n\n`POST /v1/users/{id}/labs`\n\nLab results as FHIR R4 or as the simple JSON form (docs/labs.md). A body with a\n`resourceType` is read as FHIR: a Bundle, a DiagnosticReport or an Observation, with\ncategory laboratory (a DiagnosticReport of another diagnostic service section, or an\nObservation of another category, is a 400 naming it). Any other body is the simple\nform, `{\"reports\": [...]}`. At most 100 reports, 500 results per report and 2000\nresults in all, in at most 1 MiB.\n\nEach result is stored once per `id`: a result sent again with the same `id` (an\namended or corrected copy) replaces the stored one when its upload is newer, so the\nlatest upload wins. The body goes through the same processing as an upload, so the\nanswer is 202 and the results show once it is processed. The same body sent again is\na duplicate and is stored once. A tenant key uploads for any user of the tenant; a\nuser token with scope `upload` only for its own user, and another user is a 404.\nValues are health data: never logged, never quoted in an error. While the user's lab\nresults are being deleted the answer is 409 and nothing is kept.",
+            "header": [
+              {
+                "key": "Idempotency-Key",
+                "value": "createLabs-0001",
+                "description": "Optional. A retry with the same key and the same request gets the first response back.",
+                "disabled": true
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/v1/users/:id/labs",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "users",
+                ":id",
+                "labs"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "{{userId}}"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"reports\": [\n    {\n      \"code\": \"example\",\n      \"collected_at\": \"2026-01-01T00:00:00Z\",\n      \"display\": \"example\",\n      \"id\": \"example\",\n      \"issued_at\": \"2026-01-01T00:00:00Z\",\n      \"loinc\": \"example\",\n      \"orderer\": \"example\",\n      \"performer\": \"example\",\n      \"results\": [\n        {\n          \"absent\": \"example\",\n          \"code\": \"example\",\n          \"collected_at\": \"2026-01-01T00:00:00Z\",\n          \"collected_end\": \"2026-01-01T00:00:00Z\",\n          \"comparator\": \"\\u003c\",\n          \"display\": \"example\",\n          \"id\": \"example\",\n          \"interpretation\": \"H\",\n          \"issued_at\": \"2026-01-01T00:00:00Z\",\n          \"loinc\": \"example\",\n          \"performer\": \"example\",\n          \"reference_high\": 1,\n          \"reference_low\": 1,\n          \"reference_text\": \"example\",\n          \"specimen\": \"example\",\n          \"status\": \"preliminary\",\n          \"system\": \"example\",\n          \"unit\": \"example\",\n          \"value\": 1,\n          \"value_code\": \"example\",\n          \"value_string\": \"example\",\n          \"value_system\": \"example\"\n        }\n      ],\n      \"status\": \"preliminary\",\n      \"system\": \"example\"\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "The user's lab results",
+          "request": {
+            "method": "GET",
+            "description": "The user's lab results.\n\n`GET /v1/users/{id}/labs`\n\nOne result per test, as last uploaded, by collection time then id. `start` and `end`\nbound the collection time. Any other query parameter is a 400.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/users/:id/labs",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "users",
+                ":id",
+                "labs"
+              ],
+              "query": [
+                {
+                  "key": "code",
+                  "value": "2093-3",
+                  "description": "A LOINC code (2093-3), or the source's own code for a result without one.",
+                  "disabled": true
+                },
+                {
+                  "key": "report",
+                  "value": "",
+                  "description": "The source's report id.",
+                  "disabled": true
+                },
+                {
+                  "key": "start",
+                  "value": "2026-01-01T00:00:00Z",
+                  "description": "Inclusive lower bound, RFC 3339 or YYYY-MM-DD.",
+                  "disabled": true
+                },
+                {
+                  "key": "end",
+                  "value": "2026-01-01T00:00:00Z",
+                  "description": "Exclusive upper bound, RFC 3339 or YYYY-MM-DD. Must not be before start.",
+                  "disabled": true
+                },
+                {
+                  "key": "cursor",
+                  "value": "",
+                  "description": "The next_cursor of the previous page.",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "100",
+                  "disabled": true
+                }
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "{{userId}}"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "One lab report with its results",
+          "request": {
+            "method": "GET",
+            "description": "One lab report with its results.\n\n`GET /v1/users/{id}/labs/reports/{report_id}`\n\nThe report's fields come from its most recently uploaded result. A report id the user\nhas no result of is a 404.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/users/:id/labs/reports/:report_id",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "users",
+                ":id",
+                "labs",
+                "reports",
+                ":report_id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "{{userId}}"
+                },
+                {
+                  "key": "report_id",
+                  "value": "{{reportId}}",
+                  "description": "The source's report id."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "shares",
+      "item": [
+        {
+          "name": "Make a share link of the user's records",
+          "request": {
+            "method": "POST",
+            "description": "Make a share link of the user's records.\n\n`POST /v1/users/{id}/shares`\n\nA SMART Health Link (HL7 FHIR IG \"SMART Health Cards and Links\", STU1) that the person\ngives to whoever they choose. The server reads the user's records of `categories` in\n`[start, end)` (the merged view, as the FHIR routes serve them), writes them as one\nFHIR R4 `collection` Bundle (a Patient with no identifier, the Observations, the\nDevices), compresses it (DEFLATE) and encrypts it as a compact JWE (`alg` `dir`,\n`enc` `A256GCM`) with a fresh random 256-bit key. It stores the ciphertext only. The\nanswer holds the link (`uri`) and the built-in viewer's link (`viewer_url`), each\ncarrying the key, this once: the server keeps neither and cannot show them again.\n\nA category holds every metric the consent model files under it. Records of a source\nwhose consent refuses the category, or whose purge is pending, are left out. The\nsnapshot is fixed when it is made (no `L` flag): later records are not added. At most\n50000 records; more is a 400. A sleep session's, a workout's or a daily summary's\nfigures of another category (a resting heart rate is `heart`) are kept only on the\nterms of their own category. The records are read and the share stored in one\ntransaction that holds the user and their consent: a consent change or an erasure\nthat starts meanwhile waits, then revokes the share if it holds what they remove.\n\nThe route takes no `Idempotency-Key`: a stored response would keep the key. Sent with\n`Cache-Control: no-store`. See docs/share-links.md.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/v1/users/:id/shares",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "users",
+                ":id",
+                "shares"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "{{userId}}"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"categories\": [\n    \"activity\"\n  ],\n  \"end\": \"2026-01-01T00:00:00Z\",\n  \"expires_at\": \"2026-01-01T00:00:00Z\",\n  \"label\": \"example\",\n  \"passcode\": \"example\",\n  \"start\": \"2026-01-01T00:00:00Z\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "The user's share links",
+          "request": {
+            "method": "GET",
+            "description": "The user's share links.\n\n`GET /v1/users/{id}/shares`\n\nOldest first, every status. Never a link, a key or a passcode: the server does not\nkeep them.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/users/:id/shares",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "users",
+                ":id",
+                "shares"
+              ],
+              "query": [
+                {
+                  "key": "cursor",
+                  "value": "",
+                  "description": "The next_cursor of the previous page.",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "100",
+                  "disabled": true
+                }
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "{{userId}}"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "One share link, with its latest accesses",
+          "request": {
+            "method": "GET",
+            "description": "One share link, with its latest accesses.\n\n`GET /v1/users/{id}/shares/{share_id}`\n\nThe share and its 50 latest manifest requests, newest first, each with the name the\nreader gave and the outcome.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/users/:id/shares/:share_id",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "users",
+                ":id",
+                "shares",
+                ":share_id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "{{userId}}"
+                },
+                {
+                  "key": "share_id",
+                  "value": "{{shareId}}",
+                  "description": "The `id` of a share link of this user."
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Revoke a share link",
+          "request": {
+            "method": "DELETE",
+            "description": "Revoke a share link.\n\n`DELETE /v1/users/{id}/shares/{share_id}`\n\nThe link stops working at once and its file is removed; the share stays listed as\n`revoked` (reason `owner`). Revoking a share that is no longer active changes nothing.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/users/:id/shares/:share_id",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "users",
+                ":id",
+                "shares",
+                ":share_id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "{{userId}}"
+                },
+                {
+                  "key": "share_id",
+                  "value": "{{shareId}}",
+                  "description": "The `id` of a share link of this user."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "fhir",
+      "item": [
+        {
+          "name": "The user's records as FHIR R4 Observations",
+          "request": {
+            "method": "GET",
+            "description": "The user's records as FHIR R4 Observations.\n\n`GET /v1/users/{id}/fhir/Observation`\n\nThe user's records as one FHIR R4 (4.0.1) `searchset` Bundle of Observations,\n`Content-Type: application/fhir+json`: quantity samples (`qs-` ids), blood pressure\npanels pairing a systolic and a diastolic sample (`bp-`), sleep sessions (`sleep-`),\nworkouts (`workout-`), daily summaries (`daily-`), ECG recordings with their\nvoltage samples (`ecg-`), nutrition logs (`nutrition-`) and lab results (`lab-`),\nmerged in time order (a sample's start, a bedtime, a workout's start, a day at\nmidnight UTC, a recording's or a meal's start, a specimen's collection), then by kind\nand id.\nPaged like every list: the Bundle's `next` link carries the cursor, and there is no\n`next` link on the last page; `total` is left out. A blood pressure pair is never\nsplit across pages, and its two samples are not listed on their own. A page holds at\nmost 100 ECG recordings: one that reaches them ends there, with a `next` link.\nVital signs meet the R4 vital signs profiles they claim in `meta.profile`. The\nmapping (codes, units, categories, provenance and limits) is in docs/fhir.md. In the\nmerged view (the default) a record another source covers better is left out, and a\ndaily summary keeps only the figures it owns (see `view`). The\nfilters below combine: a record is listed when it matches all of them. Errors are\n`application/problem+json` like the rest of the API.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/users/:id/fhir/Observation",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "users",
+                ":id",
+                "fhir",
+                "Observation"
+              ],
+              "query": [
+                {
+                  "key": "type",
+                  "value": "",
+                  "description": "Canonical quantity type, for example heart_rate: only quantity samples of that\ntype, and the blood pressure panels holding a sample of it. Optional; a name\noutside the quantity type catalog is a 400 (unless this user has samples of it).",
+                  "disabled": true
+                },
+                {
+                  "key": "code",
+                  "value": "http://loinc.org|8867-4",
+                  "description": "A FHIR token `system|code` matched against `Observation.code`: a LOINC code\n(`http://loinc.org|8867-4`; 85354-9, 8480-6 and 8462-4 find the blood pressure\npanels, 93832-4 the sleep sessions, 55411-3 the workouts, 11524-6 the ECG\nrecordings; any LOINC code also finds the lab results of that test), a quantity type\n(`https://github.com/soma-intelligence/open-health-sync/fhir/CodeSystem/quantity-type|heart_rate`,\nlike `type`), or a record type\n(`https://github.com/soma-intelligence/open-health-sync/fhir/CodeSystem/record-type|`\n`blood_pressure`, `sleep_session`, `workout`, `daily_summary`, `ecg_recording` or `nutrition_log`). One value; other\nsystems are a 400. A code no Observation carries is an empty Bundle.",
+                  "disabled": true
+                },
+                {
+                  "key": "category",
+                  "value": "vital-signs",
+                  "description": "An HL7 observation category code, bare or as\n`http://terminology.hl7.org/CodeSystem/observation-category|code`: `vital-signs`,\n`laboratory` (lab results, and the samples of laboratory types), `activity`\n(activity samples, workouts and daily summaries) or `survey` (self reports). One\nvalue. Another code of that system is an empty Bundle; anything\nelse is a 400.",
+                  "disabled": true
+                },
+                {
+                  "key": "start",
+                  "value": "2026-01-01T00:00:00Z",
+                  "description": "Inclusive lower bound, RFC 3339 or YYYY-MM-DD.",
+                  "disabled": true
+                },
+                {
+                  "key": "end",
+                  "value": "2026-01-01T00:00:00Z",
+                  "description": "Exclusive upper bound, RFC 3339 or YYYY-MM-DD. Must not be before start.",
+                  "disabled": true
+                },
+                {
+                  "key": "view",
+                  "value": "merged",
+                  "description": "`merged` (the default): when several sources recorded the same thing (a ring and a\nwatch the same night, a phone and a watch the same steps, one sample directly and\nthrough an aggregator), only the best ranked source's record is listed, so nothing\ncounts twice. The order of sources is the user's (see source-priorities). `all`:\nevery stored record of every source.",
+                  "disabled": true
+                },
+                {
+                  "key": "cursor",
+                  "value": "",
+                  "description": "The next_cursor of the previous page.",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "100",
+                  "disabled": true
+                }
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "{{userId}}"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "One FHIR R4 Observation",
+          "request": {
+            "method": "GET",
+            "description": "One FHIR R4 Observation.\n\n`GET /v1/users/{id}/fhir/Observation/{observation_id}`\n\nThe Observation an entry's `fullUrl` points to. Not the user's, not an id of these\nforms, or not of that shape (`qs-` of a sample that is half of a blood pressure\npanel, `bp-` of a sample that is not) is a 404. In the merged view (the default) a\ndaily summary carries only the figures no better ranked source of the day holds.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/users/:id/fhir/Observation/:observation_id",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "users",
+                ":id",
+                "fhir",
+                "Observation",
+                ":observation_id"
+              ],
+              "query": [
+                {
+                  "key": "view",
+                  "value": "merged",
+                  "description": "`merged` (the default): when several sources recorded the same thing (a ring and a\nwatch the same night, a phone and a watch the same steps, one sample directly and\nthrough an aggregator), only the best ranked source's record is listed, so nothing\ncounts twice. The order of sources is the user's (see source-priorities). `all`:\nevery stored record of every source.",
+                  "disabled": true
+                }
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "{{userId}}"
+                },
+                {
+                  "key": "observation_id",
+                  "value": "{{observationId}}",
+                  "description": "The Observation id, as the Bundle gives it: `qs-`, `bp-` (the systolic sample's\nid), `sleep-`, `workout-`, `daily-`, `ecg-`, `nutrition-` or `lab-`, then the stored\nrow id."
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "The user's lab reports as FHIR R4 DiagnosticReports",
+          "request": {
+            "method": "GET",
+            "description": "The user's lab reports as FHIR R4 DiagnosticReports.\n\n`GET /v1/users/{id}/fhir/DiagnosticReport`\n\nOne `searchset` Bundle of DiagnosticReports, one per lab report, each referencing the\nObservations (`lab-` ids) of its results, by the report's earliest collection time\nthen id. Results sent without a report have no DiagnosticReport. Paged like the\nObservation search. See docs/labs.md.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/users/:id/fhir/DiagnosticReport",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "users",
+                ":id",
+                "fhir",
+                "DiagnosticReport"
+              ],
+              "query": [
+                {
+                  "key": "category",
+                  "value": "LAB",
+                  "description": "`LAB` (bare or with the system `http://terminology.hl7.org/CodeSystem/v2-0074`) or\n`laboratory` (bare or with the observation category system). Another code of\nthose systems is an empty Bundle; another system is a 400. One value.",
+                  "disabled": true
+                },
+                {
+                  "key": "start",
+                  "value": "2026-01-01T00:00:00Z",
+                  "description": "Inclusive lower bound, RFC 3339 or YYYY-MM-DD.",
+                  "disabled": true
+                },
+                {
+                  "key": "end",
+                  "value": "2026-01-01T00:00:00Z",
+                  "description": "Exclusive upper bound, RFC 3339 or YYYY-MM-DD. Must not be before start.",
+                  "disabled": true
+                },
+                {
+                  "key": "cursor",
+                  "value": "",
+                  "description": "The next_cursor of the previous page.",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "100",
+                  "disabled": true
+                }
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "{{userId}}"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "One FHIR R4 DiagnosticReport",
+          "request": {
+            "method": "GET",
+            "description": "One FHIR R4 DiagnosticReport.\n\n`GET /v1/users/{id}/fhir/DiagnosticReport/{report_id}`",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/users/:id/fhir/DiagnosticReport/:report_id",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "users",
+                ":id",
+                "fhir",
+                "DiagnosticReport",
+                ":report_id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "{{userId}}"
+                },
+                {
+                  "key": "report_id",
+                  "value": "{{reportId}}",
+                  "description": "The DiagnosticReport id, as the Bundle gives it: `labreport-` then the first 40 hex\ndigits of the SHA-256 of the source's report id."
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "The user as a FHIR R4 Patient",
+          "request": {
+            "method": "GET",
+            "description": "The user as a FHIR R4 Patient.\n\n`GET /v1/users/{id}/fhir/Patient/{patient_id}`\n\nThe user as a Patient: `id` is the user id, `active` is true, and `identifier` is the\ntenant's `external_ref` when it set one. No name or birth date (not stored). A\n`patient_id` other than the user's id, or a user of another tenant, is a 404.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/users/:id/fhir/Patient/:patient_id",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "users",
+                ":id",
+                "fhir",
+                "Patient",
+                ":patient_id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "{{userId}}"
+                },
+                {
+                  "key": "patient_id",
+                  "value": "{{patientId}}",
+                  "description": "The Patient id, which is the user id; any other value is a 404."
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "The Patient and all their records, as FHIR R4 resources",
+          "request": {
+            "method": "GET",
+            "description": "The Patient and all their records, as FHIR R4 resources.\n\n`GET /v1/users/{id}/fhir/Patient/{patient_id}/$everything`\n\nOne page of a `searchset` Bundle: on the first page the Patient, then the page's\nObservations (`search.mode` `match`, the list and the cursor of the Observation\nsearch), the DiagnosticReports of the page's lab results (`match`), then the Devices\nthey reference (each once per page) and the Provenance of each Observation\n(`include`). Follow the `next` link until there is none: no\nObservation is skipped or repeated. `limit` counts the Observations. See docs/fhir.md.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/users/:id/fhir/Patient/:patient_id/$everything",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "users",
+                ":id",
+                "fhir",
+                "Patient",
+                ":patient_id",
+                "$everything"
+              ],
+              "query": [
+                {
+                  "key": "start",
+                  "value": "2026-01-01T00:00:00Z",
+                  "description": "Inclusive lower bound, RFC 3339 or YYYY-MM-DD.",
+                  "disabled": true
+                },
+                {
+                  "key": "end",
+                  "value": "2026-01-01T00:00:00Z",
+                  "description": "Exclusive upper bound, RFC 3339 or YYYY-MM-DD. Must not be before start.",
+                  "disabled": true
+                },
+                {
+                  "key": "cursor",
+                  "value": "",
+                  "description": "The next_cursor of the previous page.",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "100",
+                  "disabled": true
+                },
+                {
+                  "key": "view",
+                  "value": "merged",
+                  "description": "`merged` (the default): when several sources recorded the same thing (a ring and a\nwatch the same night, a phone and a watch the same steps, one sample directly and\nthrough an aggregator), only the best ranked source's record is listed, so nothing\ncounts twice. The order of sources is the user's (see source-priorities). `all`:\nevery stored record of every source.",
+                  "disabled": true
+                }
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "{{userId}}"
+                },
+                {
+                  "key": "patient_id",
+                  "value": "{{patientId}}",
+                  "description": "The Patient id, which is the user id; any other value is a 404."
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "The devices the user's records came from, as FHIR R4 Devices",
+          "request": {
+            "method": "GET",
+            "description": "The devices the user's records came from, as FHIR R4 Devices.\n\n`GET /v1/users/{id}/fhir/Device`\n\nA `searchset` Bundle of the devices named by the provenance of the user's quantity\nsamples, sleep sessions and workouts whose time is in the window, each once, in one\npage (no `next` link). Unbounded, it reads the provenance of every record of the user:\npass `start` and `end` on a large history. `cursor` and `limit` are a 400.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/users/:id/fhir/Device",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "users",
+                ":id",
+                "fhir",
+                "Device"
+              ],
+              "query": [
+                {
+                  "key": "start",
+                  "value": "2026-01-01T00:00:00Z",
+                  "description": "Inclusive lower bound, RFC 3339 or YYYY-MM-DD.",
+                  "disabled": true
+                },
+                {
+                  "key": "end",
+                  "value": "2026-01-01T00:00:00Z",
+                  "description": "Exclusive upper bound, RFC 3339 or YYYY-MM-DD. Must not be before start.",
+                  "disabled": true
+                }
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "{{userId}}"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "One FHIR R4 Device",
+          "request": {
+            "method": "GET",
+            "description": "One FHIR R4 Device.\n\n`GET /v1/users/{id}/fhir/Device/{device_id}`\n\nThe Device an Observation references. A device none of the user's records names is a\n404.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/users/:id/fhir/Device/:device_id",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "users",
+                ":id",
+                "fhir",
+                "Device",
+                ":device_id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "{{userId}}"
+                },
+                {
+                  "key": "device_id",
+                  "value": "{{deviceId}}",
+                  "description": "The Device id, as an Observation's `device.reference` gives it."
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "The Provenance of one Observation",
+          "request": {
+            "method": "GET",
+            "description": "The Provenance of one Observation.\n\n`GET /v1/users/{id}/fhir/Provenance`\n\nA `searchset` Bundle holding the Provenance of the Observation `target` names, or no\nentry when the user has no such Observation.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/users/:id/fhir/Provenance?target=Observation/qs-1234",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "users",
+                ":id",
+                "fhir",
+                "Provenance"
+              ],
+              "query": [
+                {
+                  "key": "target",
+                  "value": "Observation/qs-1234",
+                  "description": "`Observation/` and an Observation id. One value."
+                }
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "{{userId}}"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "One FHIR R4 Provenance",
+          "request": {
+            "method": "GET",
+            "description": "One FHIR R4 Provenance.\n\n`GET /v1/users/{id}/fhir/Provenance/{provenance_id}`\n\nThe Provenance of one Observation; an Observation that does not exist is a 404.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/users/:id/fhir/Provenance/:provenance_id",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "users",
+                ":id",
+                "fhir",
+                "Provenance",
+                ":provenance_id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "{{userId}}"
+                },
+                {
+                  "key": "provenance_id",
+                  "value": "{{provenanceId}}",
+                  "description": "`prov-` and the id of the Observation it is about."
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "The FHIR R4 CapabilityStatement of the user's FHIR base",
+          "request": {
+            "method": "GET",
+            "description": "The FHIR R4 CapabilityStatement of the user's FHIR base.\n\n`GET /v1/users/{id}/fhir/metadata`\n\nWhat the FHIR routes serve (read only), as a CapabilityStatement.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/users/:id/fhir/metadata",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "users",
+                ":id",
+                "fhir",
+                "metadata"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "{{userId}}"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "omh",
+      "item": [
+        {
+          "name": "The user's records as Open mHealth data points",
+          "request": {
+            "method": "GET",
+            "description": "The user's records as Open mHealth data points.\n\n`GET /v1/users/{id}/omh/data-points`\n\nThe user's records as Open mHealth data points (a `header` and a `body` that follows one\nschema of the Open mHealth catalog, checked against the official schemas): heart rate,\nsteps, blood pressure, body weight, height, BMI, body fat, body temperature, oxygen\nsaturation, respiratory rate, blood glucose and active energy samples, sleep sessions\n(`sleep-episode`) and workouts (`physical-activity`). In the order and with the cursor of\nthe FHIR search; a record without an Open mHealth schema (another quantity type, a\ndaily summary, a value in another unit) is left out, so a page can hold fewer than\n`limit` data points and still have a `next_cursor`. The mapping is in\ndocs/open-mhealth.md.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/users/:id/omh/data-points",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "users",
+                ":id",
+                "omh",
+                "data-points"
+              ],
+              "query": [
+                {
+                  "key": "schema",
+                  "value": "omh:heart-rate",
+                  "description": "Only the data points of one schema, bare (`heart-rate`) or with its namespace and,\noptionally, its version (`omh:heart-rate`, `omh:heart-rate:2.0`). One value; a\nschema the mapping does not emit is a 400.",
+                  "disabled": true
+                },
+                {
+                  "key": "start",
+                  "value": "2026-01-01T00:00:00Z",
+                  "description": "Inclusive lower bound, RFC 3339 or YYYY-MM-DD.",
+                  "disabled": true
+                },
+                {
+                  "key": "end",
+                  "value": "2026-01-01T00:00:00Z",
+                  "description": "Exclusive upper bound, RFC 3339 or YYYY-MM-DD. Must not be before start.",
+                  "disabled": true
+                },
+                {
+                  "key": "cursor",
+                  "value": "",
+                  "description": "The next_cursor of the previous page.",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "100",
+                  "disabled": true
+                },
+                {
+                  "key": "view",
+                  "value": "merged",
+                  "description": "`merged` (the default): when several sources recorded the same thing (a ring and a\nwatch the same night, a phone and a watch the same steps, one sample directly and\nthrough an aggregator), only the best ranked source's record is listed, so nothing\ncounts twice. The order of sources is the user's (see source-priorities). `all`:\nevery stored record of every source.",
+                  "disabled": true
+                }
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "{{userId}}"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "exports",
+      "item": [
+        {
+          "name": "One list of the user as a CSV or Parquet file",
+          "request": {
+            "method": "GET",
+            "description": "One list of the user as a CSV or Parquet file.\n\n`GET /v1/users/{id}/exports/{dataset}`\n\nEvery record of one list in `[start, end)`, as one file streamed in a single response\n(`Content-Disposition: attachment`). The columns are the members of the list's JSON\nrecords, in the same order and with the same names and values: times in UTC, a missing\nvalue empty (CSV) or null (Parquet), `metadata` (and the daily `sources`) as JSON text. `ecg` holds the\nrecordings' metadata, not their voltage samples (in the archive and the FHIR Observation). `samples` holds every\nquantity type unless `type` names one. The file is not paged: `cursor` and `limit` are\na 400. A failure once the file has started cuts the connection, so a truncated file\nnever looks complete. See docs/exports.md.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/users/:id/exports/:dataset",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "users",
+                ":id",
+                "exports",
+                ":dataset"
+              ],
+              "query": [
+                {
+                  "key": "format",
+                  "value": "csv",
+                  "description": "`csv` (the default) or `parquet`.",
+                  "disabled": true
+                },
+                {
+                  "key": "type",
+                  "value": "",
+                  "description": "The canonical type to keep, for the lists that have one (samples, category-samples, workouts).",
+                  "disabled": true
+                },
+                {
+                  "key": "start",
+                  "value": "2026-01-01T00:00:00Z",
+                  "description": "Inclusive lower bound, RFC 3339 or YYYY-MM-DD.",
+                  "disabled": true
+                },
+                {
+                  "key": "end",
+                  "value": "2026-01-01T00:00:00Z",
+                  "description": "Exclusive upper bound, RFC 3339 or YYYY-MM-DD. Must not be before start.",
+                  "disabled": true
+                }
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "{{userId}}"
+                },
+                {
+                  "key": "dataset",
+                  "value": "{{dataset}}",
+                  "description": "The list to export. Another name is a 404."
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Everything held about one user, as one zip file",
+          "request": {
+            "method": "GET",
+            "description": "Everything held about one user, as one zip file.\n\n`GET /v1/users/{id}/archive`\n\nThe answer to a data portability request: one zip file streamed in a single response\n(`Content-Disposition: attachment`) holding `manifest.json` (user, generation time,\ninstance version, record count of each file, a description of each folder),\n`user.json` (the user and its provider connections, never a token),\n`canonical/<list>.ndjson` (every record of samples, category-samples, sleep,\nsleep-phases, workouts, workout-routes, nutrition and daily, the same JSON as the list\nitems, one per line, and ecg, each ECG recording with its voltage samples as\n`GET /v1/users/{id}/ecg/{ecg_id}` returns it), `fhir/bundle.json` (a FHIR R4 `collection` Bundle of every\nObservation), `omh/data-points.ndjson` (the Open mHealth data points) and `raw/...`\n(every raw payload of the user, byte for byte, under its path below the user). A\ntenant key reads any user of the tenant; a user token with scope `read` reads only its\nown user, and another user is a 404. A failure once the file has started cuts the\nconnection, so a truncated archive never looks complete. See docs/exports.md.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/users/:id/archive",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "users",
+                ":id",
+                "archive"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "{{userId}}"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "ingest",
+      "item": [
+        {
+          "name": "Upload one part of an Apple Health export",
+          "request": {
+            "method": "POST",
+            "description": "Upload one part of an Apple Health export.\n\n`POST /v1/ingest/apple-health`\n\nOne gzip NDJSON part (at most 64 MiB, never truncated), one data type per part.\nRe-sending the same part is safe: the answer is 200 with `duplicate: true`. Other\nbytes under a (day, batch, part) already stored are a 409, and so is a part sent while\nthis provider's data is being deleted for the user (nothing is kept; send it again\nonce the deletion job is done). Each instance processes a\nbounded number of uploads at once; above it the answer is 503 with `Retry-After`.\n\nNeeds a user token (ohs_ut_) as the client's apiKey.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{userToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "X-OHS-Type",
+                "value": "HKQuantityTypeIdentifierHeartRate",
+                "description": "HealthKit type identifier of every line of the part."
+              },
+              {
+                "key": "X-OHS-Day",
+                "value": "2026-01-01"
+              },
+              {
+                "key": "X-OHS-Batch",
+                "value": ""
+              },
+              {
+                "key": "X-OHS-Part",
+                "value": "0"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/gzip"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/v1/ingest/apple-health",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "ingest",
+                "apple-health"
+              ]
+            },
+            "body": {
+              "mode": "file",
+              "file": {
+                "src": ""
+              }
+            }
+          }
+        },
+        {
+          "name": "Upload one part of Android Health Connect records",
+          "request": {
+            "method": "POST",
+            "description": "Upload one part of Android Health Connect records.\n\n`POST /v1/ingest/health-connect`\n\nOne gzip NDJSON part (at most 64 MiB, never truncated), one Health Connect record per\nline, each a JSON object with a `recordType` (the line format is in\ndocs/connectors/health-connect.md). Same headers, limits and answers as the Apple Health\nupload.\nRe-sending the same part is safe: the answer is 200 with `duplicate: true`. Other\nbytes under a (day, batch, part) already stored are a 409, and so is a part sent while\nthis provider's data is being deleted for the user (nothing is kept; send it again\nonce the deletion job is done). Each instance processes a\nbounded number of uploads at once; above it the answer is 503 with `Retry-After`.\n\nNeeds a user token (ohs_ut_) as the client's apiKey.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{userToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "X-OHS-Type",
+                "value": "BloodGlucose",
+                "description": "Health Connect record type of the lines of the part (for example BloodGlucose)."
+              },
+              {
+                "key": "X-OHS-Day",
+                "value": "2026-01-01"
+              },
+              {
+                "key": "X-OHS-Batch",
+                "value": ""
+              },
+              {
+                "key": "X-OHS-Part",
+                "value": "0"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/gzip"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/v1/ingest/health-connect",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "ingest",
+                "health-connect"
+              ]
+            },
+            "body": {
+              "mode": "file",
+              "file": {
+                "src": ""
+              }
+            }
+          }
+        },
+        {
+          "name": "Upload one part of a Mi Fitness data copy",
+          "request": {
+            "method": "POST",
+            "description": "Upload one part of a Mi Fitness data copy.\n\n`POST /v1/ingest/xiaomi`\n\nOne gzip NDJSON part (at most 64 MiB, never truncated), one row of the Mi Fitness data\ncopy per line, each a JSON object with a `table` and a `key` (the line format is in\ndocs/connectors/xiaomi.md; `ohs import mi-fitness` writes it). Same headers, limits and\nanswers as the Apple Health upload.\nRe-sending the same part is safe: the answer is 200 with `duplicate: true`. Other\nbytes under a (day, batch, part) already stored are a 409, and so is a part sent while\nthis provider's data is being deleted for the user (nothing is kept; send it again\nonce the deletion job is done). Each instance processes a\nbounded number of uploads at once; above it the answer is 503 with `Retry-After`.\n\nNeeds a user token (ohs_ut_) as the client's apiKey.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{userToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "X-OHS-Type",
+                "value": "fitness_data",
+                "description": "Export table of the lines of the part (fitness_data or sport_record)."
+              },
+              {
+                "key": "X-OHS-Day",
+                "value": "2026-01-01"
+              },
+              {
+                "key": "X-OHS-Batch",
+                "value": ""
+              },
+              {
+                "key": "X-OHS-Part",
+                "value": "0"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/gzip"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/v1/ingest/xiaomi",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "ingest",
+                "xiaomi"
+              ]
+            },
+            "body": {
+              "mode": "file",
+              "file": {
+                "src": ""
+              }
+            }
+          }
+        },
+        {
+          "name": "Upload one activity file (FIT, GPX or TCX)",
+          "request": {
+            "method": "POST",
+            "description": "Upload one activity file (FIT, GPX or TCX).\n\n`POST /v1/ingest/activity-files`\n\nOne gzip NDJSON part (at most 64 MiB, never truncated) holding one activity file on one\nline: `{\"type\":\"fit\",\"data\":\"<base64 of the file>\"}`, `type` being `fit`, `gpx` or `tcx`\nand equal to `X-OHS-Type`. The file is at most 20 MiB once decoded (the line format is in\ndocs/connectors/activity-files.md; `ohs import files` writes it). The part is refused\nwith 400, and nothing is stored, unless the file parses as an activity that starts at\nmost 48 hours from now: a FIT course, settings or monitoring file, a GPX route without\ntimes or a file with a broken CRC is refused. Same headers, limits and answers as the\nApple Health upload.\nRe-sending the same part is safe: the answer is 200 with `duplicate: true`. Other\nbytes under a (day, batch, part) already stored are a 409, and so is a part sent while\nthis provider's data is being deleted for the user (nothing is kept; send it again\nonce the deletion job is done). Each instance processes a\nbounded number of uploads at once; above it the answer is 503 with `Retry-After`.\n\nNeeds a user token (ohs_ut_) as the client's apiKey.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{userToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "X-OHS-Type",
+                "value": "fit",
+                "description": "Format of the file in the part."
+              },
+              {
+                "key": "X-OHS-Day",
+                "value": "2026-01-01",
+                "description": "UTC day the activity starts (`ohs import files` sends it; the server does not check it)."
+              },
+              {
+                "key": "X-OHS-Batch",
+                "value": "",
+                "description": "`ohs import files` sends `af1-` and the first 32 hex digits of the file's SHA-256."
+              },
+              {
+                "key": "X-OHS-Part",
+                "value": "0"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/gzip"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/v1/ingest/activity-files",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "ingest",
+                "activity-files"
+              ]
+            },
+            "body": {
+              "mode": "file",
+              "file": {
+                "src": ""
+              }
+            }
+          }
+        },
+        {
+          "name": "Upload one part of Bluetooth device values",
+          "request": {
+            "method": "POST",
+            "description": "Upload one part of Bluetooth device values.\n\n`POST /v1/ingest/bluetooth`\n\nOne gzip NDJSON part (at most 64 MiB, never truncated), one characteristic value a\nstandard Bluetooth health device sent per line: `{\"at\": \"<RFC 3339 arrival time with\noffset>\", \"char\": \"2a37\", \"value\": \"<hex>\", \"session\": \"<id of the connection>\",\n\"device\": {\"name\", \"manufacturer\", \"model\", \"firmware\"}, \"device_user\": <index>}`\n(`device` and `device_user` optional; the line format is in docs/connectors/bluetooth.md;\n`ohs-bridge` and the Swift and Kotlin SDKs write it). The server decodes heart rate with\nRR intervals, blood pressure, weight, body composition, glucose, temperature and pulse\noximetry; other characteristics are stored and not mapped. The part is refused with\n400, and nothing is stored, when a line breaks the format; a value that does not decode\nis a failed record of its line only. Same headers, limits and answers as the Apple\nHealth upload.\nRe-sending the same part is safe: the answer is 200 with `duplicate: true`. Other\nbytes under a (day, batch, part) already stored are a 409, and so is a part sent while\nthis provider's data is being deleted for the user (nothing is kept; send it again\nonce the deletion job is done). Each instance processes a\nbounded number of uploads at once; above it the answer is 503 with `Retry-After`.\n\nNeeds a user token (ohs_ut_) as the client's apiKey.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{userToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "X-OHS-Type",
+                "value": "gatt",
+                "description": "Always `gatt`."
+              },
+              {
+                "key": "X-OHS-Day",
+                "value": "2026-01-01",
+                "description": "UTC day of the part's first line (the server does not check it)."
+              },
+              {
+                "key": "X-OHS-Batch",
+                "value": ""
+              },
+              {
+                "key": "X-OHS-Part",
+                "value": "0"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/gzip"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/v1/ingest/bluetooth",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "ingest",
+                "bluetooth"
+              ]
+            },
+            "body": {
+              "mode": "file",
+              "file": {
+                "src": ""
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "tenant",
+      "item": [
+        {
+          "name": "The tenant of the calling key",
+          "request": {
+            "method": "GET",
+            "description": "The tenant of the calling key.\n\n`GET /v1/tenant`\n\nThe tenant the key belongs to, whether it is the instance admin (the one tenant whose keys\nmanage the providers, see /v1/admin/providers) and which key is calling.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/tenant",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "tenant"
+              ]
+            }
+          }
+        },
+        {
+          "name": "The tenant's API keys",
+          "request": {
+            "method": "GET",
+            "description": "The tenant's API keys.\n\n`GET /v1/keys`\n\nEvery key of the tenant, revoked ones included, newest first. Only the prefix of a key is\nstored in clear; the secret itself was shown once, when the key was created.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/keys",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "keys"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Create an API key for the tenant",
+          "request": {
+            "method": "POST",
+            "description": "Create an API key for the tenant.\n\n`POST /v1/keys`\n\nA new key of the calling key's tenant, as `ohs admin key create` makes. The whole key is in\nthis answer only. To rotate: deploy the new key, then revoke the old one. With\n`expires_at` the key stops working by itself at that time; without, it lives until it is\nrevoked. With `scopes` the key does only what they allow; without, what the calling key\ndoes. A key never creates a key holding a scope it lacks itself: that is a 403 naming\nthe scope. Recorded in the audit log as `key.create`.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/v1/keys",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "keys"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"expires_at\": \"2026-01-01T00:00:00Z\",\n  \"name\": \"example\",\n  \"scopes\": [\n    \"*\"\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Revoke an API key",
+          "request": {
+            "method": "DELETE",
+            "description": "Revoke an API key.\n\n`DELETE /v1/keys/{key_id}`\n\nEvery call with the key is refused from now on, and so is every user token the key minted.\nA key cannot revoke itself (409): revoke it with another key of the tenant. Revoking a\nrevoked key changes nothing. Recorded in the audit log as `key.revoke`.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/keys/:key_id",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "keys",
+                ":key_id"
+              ],
+              "variable": [
+                {
+                  "key": "key_id",
+                  "value": "{{keyId}}"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "pipeline",
+      "item": [
+        {
+          "name": "The tenant's pipeline, stage by stage",
+          "request": {
+            "method": "GET",
+            "description": "The tenant's pipeline, stage by stage.\n\n`GET /v1/pipeline`\n\nCounts of the tenant's work at each stage, in the order data flows: the sources (providers\nthat are on, any provider still holding the tenant's connections and any provider with the\ntenant's records), the sync runs, the processing jobs, the raw archive, the webhook deliveries\nand the records stored. Counts only, never a health value. The console's overview is this\nanswer.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/pipeline",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "pipeline"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Sync runs of every user of the tenant",
+          "request": {
+            "method": "GET",
+            "description": "Sync runs of every user of the tenant.\n\n`GET /v1/pipeline/sync-runs`\n\nThe sync runs of all the tenant's users, newest first, each with its user. Filter by\n`status` (for example `failed`, the runs that gave up) and by provider.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/pipeline/sync-runs",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "pipeline",
+                "sync-runs"
+              ],
+              "query": [
+                {
+                  "key": "status",
+                  "value": "queued",
+                  "disabled": true
+                },
+                {
+                  "key": "provider",
+                  "value": "",
+                  "description": "Only this provider's runs.",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "50",
+                  "disabled": true
+                },
+                {
+                  "key": "cursor",
+                  "value": "",
+                  "description": "The next_cursor of the previous page.",
+                  "disabled": true
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Processing jobs of the tenant",
+          "request": {
+            "method": "GET",
+            "description": "Processing jobs of the tenant.\n\n`GET /v1/pipeline/etl-jobs`\n\nThe jobs that turn stored raw payloads into records, newest first. `parked` (the default)\nlists the jobs that failed 5 times and wait for a retry; `pending` and `running` list the\nwork in flight. Done jobs are summed up by each user's coverage report.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/pipeline/etl-jobs",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "pipeline",
+                "etl-jobs"
+              ],
+              "query": [
+                {
+                  "key": "status",
+                  "value": "parked",
+                  "disabled": true
+                },
+                {
+                  "key": "provider",
+                  "value": "",
+                  "description": "Only this provider's jobs.",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "50",
+                  "disabled": true
+                },
+                {
+                  "key": "cursor",
+                  "value": "",
+                  "description": "The next_cursor of the previous page.",
+                  "disabled": true
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Retry every parked processing job",
+          "request": {
+            "method": "POST",
+            "description": "Retry every parked processing job.\n\n`POST /v1/pipeline/etl-jobs/retry`\n\nQueues every parked job of the tenant again with fresh attempts, or only one provider's. A\njob that fails for the same reason parks again after 5 attempts.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/v1/pipeline/etl-jobs/retry",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "pipeline",
+                "etl-jobs",
+                "retry"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"provider\": \"example\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Retry one parked processing job",
+          "request": {
+            "method": "POST",
+            "description": "Retry one parked processing job.\n\n`POST /v1/pipeline/etl-jobs/{job_id}/retry`\n\nQueues the job again with fresh attempts. Only a parked job can be retried (409 otherwise).",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/pipeline/etl-jobs/:job_id/retry",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "pipeline",
+                "etl-jobs",
+                ":job_id",
+                "retry"
+              ],
+              "variable": [
+                {
+                  "key": "job_id",
+                  "value": "{{jobId}}"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "admin",
+      "item": [
+        {
+          "name": "Every runtime setting of this instance and where its value comes from (instance admin)",
+          "request": {
+            "method": "GET",
+            "description": "Every runtime setting of this instance and where its value comes from (instance admin).\n\n`GET /v1/admin/settings`\n\nOnly a key of the instance admin tenant may call it (403 otherwise). Every setting of the\nregistry, in registry order, with its effective value, its source (`env`, `console` or\n`default`), and when it applies (`live` within moments, `restart` at the next start,\n`bootstrap` only from the environment). A secret is never served: `value` is `\"set\"` or\nnull. The `ETag` is the settings revision; send it back as `If-Match` on `PATCH`.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/admin/settings",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "admin",
+                "settings"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Save settings, all or nothing (instance admin)",
+          "request": {
+            "method": "PATCH",
+            "description": "Save settings, all or nothing (instance admin).\n\n`PATCH /v1/admin/settings`\n\nThe body maps setting names to a new value (a string) or null (back to the default).\n`If-Match` carries the revision you read (`\"5\"` or `W/\"5\"`): 428 without it, 400 when it is\nmalformed or `*`, 412 when the revision moved (the problem carries the current `ETag`).\nNothing is stored unless every change passes: 409 when a setting is `bootstrap` or set by\nthe environment, 422 when a value is refused or the combination is invalid, each with one\nentry per setting at fault. An empty string is a 422: send null. A secret is sealed with\n`OHS_ENCRYPTION_KEY` and never served back. Recorded in the audit log as `config.write`\nwith the names that changed, never their values.",
+            "header": [
+              {
+                "key": "If-Match",
+                "value": "",
+                "description": "The settings revision, quoted. `W/\"<revision>\"` is accepted."
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/v1/admin/settings",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "admin",
+                "settings"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"OHS_RETENTION_DAYS\": null,\n  \"OHS_WEBHOOK_PAUSE_AFTER\": \"10\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "The settings as an .env file (instance admin)",
+          "request": {
+            "method": "GET",
+            "description": "The settings as an .env file (instance admin).\n\n`GET /v1/admin/settings/export`\n\nThe first line is `# Open Health Sync settings, revision <n>`; then, per section, a line\n`# <Section>` and per setting a comment and `OHS_X=<value>`. A secret is never written: a\nset one gets `# set, value not exported` and an empty assignment.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/admin/settings/export",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "admin",
+                "settings",
+                "export"
+              ]
+            }
+          }
+        },
+        {
+          "name": "The processes of this instance and the settings each one runs (instance admin)",
+          "request": {
+            "method": "GET",
+            "description": "The processes of this instance and the settings each one runs (instance admin).\n\n`GET /v1/admin/processes`\n\nEvery process that reported within the last two minutes, by start time then id.\n`behind` is true when it started before the last change to a `restart` setting;\n`stale` when its live revision trails the stored one for over a minute.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/admin/processes",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "admin",
+                "processes"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Retry a failed sync run (instance admin, one tenant)",
+          "request": {
+            "method": "POST",
+            "description": "Retry a failed sync run (instance admin, one tenant).\n\n`POST /v1/admin/tenants/{tenant_id}/users/{id}/sync-runs/{run_id}/retry`\n\n`POST /v1/users/{id}/sync-runs/{run_id}/retry` (`retrySyncRun`) for the tenant of `tenant_id`, run with an\ninstance admin key: the same body, parameters and answer as the tenant's own key\ngets; a `Location` points at the admin route. Recorded in the caller's audit log\nand, actor `admin`, in the tenant's.\nSee docs/admin-api.md.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/admin/tenants/:tenant_id/users/:id/sync-runs/:run_id/retry",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "admin",
+                "tenants",
+                ":tenant_id",
+                "users",
+                ":id",
+                "sync-runs",
+                ":run_id",
+                "retry"
+              ],
+              "variable": [
+                {
+                  "key": "tenant_id",
+                  "value": "{{tenantId}}",
+                  "description": "The `id` of a tenant; any other value is a 404."
+                },
+                {
+                  "key": "id",
+                  "value": "{{userId}}"
+                },
+                {
+                  "key": "run_id",
+                  "value": "{{runId}}"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Retry the failed sync runs of a connection (instance admin, one tenant)",
+          "request": {
+            "method": "POST",
+            "description": "Retry the failed sync runs of a connection (instance admin, one tenant).\n\n`POST /v1/admin/tenants/{tenant_id}/users/{id}/connections/{provider}/sync-runs/retry`\n\n`POST /v1/users/{id}/connections/{provider}/sync-runs/retry` (`retryFailedSyncRuns`) for the tenant of `tenant_id`, run with an\ninstance admin key: the same body, parameters and answer as the tenant's own key\ngets; a `Location` points at the admin route. Recorded in the caller's audit log\nand, actor `admin`, in the tenant's.\nSee docs/admin-api.md.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/admin/tenants/:tenant_id/users/:id/connections/:provider/sync-runs/retry",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "admin",
+                "tenants",
+                ":tenant_id",
+                "users",
+                ":id",
+                "connections",
+                ":provider",
+                "sync-runs",
+                "retry"
+              ],
+              "variable": [
+                {
+                  "key": "tenant_id",
+                  "value": "{{tenantId}}",
+                  "description": "The `id` of a tenant; any other value is a 404."
+                },
+                {
+                  "key": "id",
+                  "value": "{{userId}}"
+                },
+                {
+                  "key": "provider",
+                  "value": "{{provider}}",
+                  "description": "Connector slug, see GET /v1/providers."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "audit",
+      "item": [
+        {
+          "name": "The tenant's audit log, newest first",
+          "request": {
+            "method": "GET",
+            "description": "The tenant's audit log, newest first.\n\n`GET /v1/audit`\n\nOne event per authenticated request (tenant key or user token) and per\nadministrative or system action: who (the credential), what (the action\nand route), about which user, when, and the status. Never a health value,\na secret or a query string. Append only; events older than\n`OHS_AUDIT_RETENTION_DAYS` (default 365) are pruned.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/audit",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "audit"
+              ],
+              "query": [
+                {
+                  "key": "user_id",
+                  "value": "00000000-0000-0000-0000-000000000000",
+                  "description": "Only events about this end user.",
+                  "disabled": true
+                },
+                {
+                  "key": "action",
+                  "value": "",
+                  "description": "An exact action (`data.export`), or a prefix ending in a dot (`data.`).",
+                  "disabled": true
+                },
+                {
+                  "key": "since",
+                  "value": "",
+                  "description": "Events at or after this time (RFC 3339 or YYYY-MM-DD).",
+                  "disabled": true
+                },
+                {
+                  "key": "until",
+                  "value": "",
+                  "description": "Events before this time (RFC 3339 or YYYY-MM-DD).",
+                  "disabled": true
+                },
+                {
+                  "key": "cursor",
+                  "value": "",
+                  "description": "The next_cursor of the previous page.",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "100",
+                  "disabled": true
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "ops",
+      "item": [
+        {
+          "name": "Whether the first-run setup is open (only when OHS_SETUP_TOKEN is set)",
+          "request": {
+            "method": "GET",
+            "description": "Whether the first-run setup is open (only when OHS_SETUP_TOKEN is set).\n\n`GET /v1/setup`\n\nPublic, no credential. `needed` is true while `OHS_SETUP_TOKEN` is set and the\ninstance has no tenant. With no `OHS_SETUP_TOKEN` the route is not mounted (404).\nSee docs/setup.md.",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/setup",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "setup"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Create the first tenant and its API key with the setup token",
+          "request": {
+            "method": "POST",
+            "description": "Create the first tenant and its API key with the setup token.\n\n`POST /v1/setup`\n\nThe first run without a terminal: the body carries `OHS_SETUP_TOKEN` (compared in\nconstant time) instead of a bearer credential. It works once: while the instance\nhas no tenant, it creates one with its first API key and returns the key, shown only\nthis once. Any tenant existing, however it was created, closes it for good (409).\nThe body is at most 4 KiB. The creation is recorded in the new tenant's audit log\n(`tenant.create`, actor `system` / `setup`). With no `OHS_SETUP_TOKEN` the route is\nnot mounted (404). See docs/setup.md.",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/v1/setup",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "setup"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"setup_token\": \"example\",\n  \"tenant_name\": \"example\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Liveness",
+          "request": {
+            "method": "GET",
+            "description": "Liveness.\n\n`GET /healthz`",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/healthz",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "healthz"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Readiness (database ping, schema version and raw store check)",
+          "request": {
+            "method": "GET",
+            "description": "Readiness (database ping, schema version and raw store check).\n\n`GET /readyz`",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/readyz",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "readyz"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

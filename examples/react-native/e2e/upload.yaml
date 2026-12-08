@@ -1,0 +1,51 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+#
+# Maestro flow: the app on a fresh install against a live server. It saves the URL and an
+# upload token, uploads one heart rate, then sends the same part again and expects the server
+# to answer duplicate. test/e2e/apps.sh passes OHS_URL, OHS_TOKEN and OHS_BPM with -e and
+# reads the sample back with the tenant key afterwards.
+appId: org.openhealthsync.example.reactnative
+---
+- launchApp:
+    clearState: true
+# A debug build loads its JavaScript from Metro on first launch.
+- extendedWaitUntil:
+    visible: "Open Health Sync example"
+    timeout: 180000
+# The field selects its text on focus: a tap puts the cursor where it lands, and
+# eraseText only removes what is before the cursor.
+- tapOn:
+    id: "server-url"
+- eraseText: 80
+- inputText: ${OHS_URL}
+- tapOn:
+    id: "user-token"
+- inputText: ${OHS_TOKEN}
+- hideKeyboard
+- tapOn:
+    id: "save"
+- assertVisible:
+    id: "forget-token"
+- tapOn:
+    id: "heart-rate"
+- eraseText: 10
+- inputText: ${OHS_BPM}
+- hideKeyboard
+- tapOn:
+    id: "upload"
+# The result card is under the form: on a small emulator screen, with Android's edge to
+# edge layout, it starts below the navigation bar, so scroll to it.
+- scrollUntilVisible:
+    element:
+      text: "Stored"
+    direction: DOWN
+    timeout: 60000
+- assertNotVisible: "Upload failed"
+- tapOn:
+    id: "send-again"
+- scrollUntilVisible:
+    element:
+      text: "Duplicate \\(already stored\\)"
+    direction: DOWN
+    timeout: 60000
+- assertNotVisible: "Upload failed"

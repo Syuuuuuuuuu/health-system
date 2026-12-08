@@ -1,0 +1,36 @@
+/bin/
+/dist/
+/backups/
+*.test
+*.out
+coverage.*
+.env
+.env.*
+!.env.example
+.DS_Store
+.superpowers/
+# Built binary from a bare `go build ./cmd/ohs`
+/ohs
+# Recipe outputs hold real health data
+health-dashboard.html
+health-export-*/
+*.parquet
+# Keys and certificates
+*.pem
+*.key
+
+__pycache__/
+*.pyc
+
+# Rust bridge and Swift SDK build output
+/bridge/target/
+/sdks/swift/.build/
+
+# SwiftPM build output of the root package
+/.build/
+/.swiftpm/
+
+# Console front end
+/web/console/node_modules/
+/web/console/test-results/
+/web/console/playwright-report/

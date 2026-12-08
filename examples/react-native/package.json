@@ -1,0 +1,31 @@
+{
+  "name": "open-health-sync-react-native-example",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Expo example app that uploads a heart rate reading to Open Health Sync with the React Native SDK.",
+  "license": "AGPL-3.0-only",
+  "main": "index.ts",
+  "scripts": {
+    "start": "expo start",
+    "android": "expo start --android",
+    "ios": "expo start --ios",
+    "typecheck": "tsc --noEmit",
+    "bundle-check": "expo export --platform android --output-dir dist-check"
+  },
+  "dependencies": {
+    "expo": "54.0.38",
+    "expo-asset": "12.0.14",
+    "expo-secure-store": "15.0.8",
+    "expo-status-bar": "3.0.9",
+    "fflate": "0.8.3",
+    "open-health-sync-react-native": "file:../../sdks/react-native",
+    "react": "19.1.0",
+    "react-native": "0.81.5"
+  },
+  "devDependencies": {
+    "@babel/core": "7.29.13",
+    "@types/react": "19.1.17",
+    "babel-preset-expo": "54.0.12",
+    "typescript": "5.8.3"
+  }
+}

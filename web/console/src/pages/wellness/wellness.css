@@ -1,0 +1,11 @@
+.wellness-controls { display: flex; flex-wrap: wrap; align-items: end; gap: 16px; margin: 16px 0; }
+.wellness-controls label, .wellness-binding label { display: grid; gap: 8px; }
+.wellness-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
+.wellness-metric { padding: 16px; border: 1px solid var(--border, #d9dde3); border-radius: 12px; }
+.wellness-value { font-size: 1.6rem; font-weight: 600; }
+.wellness-table { width: 100%; text-align: left; border-collapse: collapse; }
+.wellness-table th, .wellness-table td { padding: 8px 4px; border-bottom: 1px solid var(--border, #d9dde3); overflow-wrap: anywhere; }
+.wellness-binding { display: grid; gap: 12px; margin: 20px 0; }
+.wellness-binding .input { max-width: 100%; }
+.wellness-summary details { margin: 16px 0; }
+.wellness-report { white-space: pre-wrap; overflow-wrap: anywhere; }
